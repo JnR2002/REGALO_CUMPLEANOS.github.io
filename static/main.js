@@ -1,346 +1,865 @@
 const TOTAL_DAYS = 31;
+
 const SPECIAL_DAYS = [5, 20, 25, 31];
 
+
+
 const state = {
-    daysData: {},
-    maxUnlocked: 0,
-    serverMonth: null,
-    serverDay: null,
-    currentDay: null
+
+daysData: {},
+
+maxUnlocked: 0,
+
+serverMonth: null,
+
+serverDay: null,
+
+currentDay: null
+
 };
 
+
+
 const KITTY_PHRASES = [
-    "Cada día a las 00:20 se desbloquea un nuevo sobre para ti 🎀",
-    "Regula la luz de lámpara arriba si lees de madrugada 🕯️",
-    "Feliz cumpleaños y feliz Navidad, Lucero ✨",
-    "Hay notas de voz escondidas en cada sobre desbloqueado 🎶"
+
+"Cada día a las 00:20 se desbloquea un nuevo sobre para ti 🎀",
+
+"Regula la luz de lámpara arriba si lees de madrugada 🕯️",
+
+"Feliz cumpleaños y feliz Navidad, Lucero ✨",
+
+"Hay notas de voz escondidas en cada sobre desbloqueado 🎶"
+
 ];
 
+
+
 document.addEventListener('DOMContentLoaded', () => {
-    initLampControl();
-    initKittyInteraction();
-    initModalControls();
-    fetchViewerData();
-    // Revisa automáticamente cada 30 segundos por si cruza las 00:20 mientras está dentro
-    setInterval(fetchViewerData, 30000);
+
+initLampControl();
+
+initKittyInteraction();
+
+initModalControls();
+
+fetchViewerData();
+
+// Revisa automáticamente cada 30 segundos por si cruza las 00:20 mientras está dentro
+
+setInterval(fetchViewerData, 30000);
+
 });
 
+
+
 function initLampControl() {
-    const slider = document.getElementById('lamp-slider');
-    slider.addEventListener('input', (e) => {
-        const val = Number(e.target.value);
-        const brightness = val / 100;
-        const warmth = ((105 - val) / 50) * 0.28;
-        document.documentElement.style.setProperty('--lamp-brightness', brightness.toFixed(2));
-        document.documentElement.style.setProperty('--lamp-warmth', warmth.toFixed(2));
-    });
+
+const slider = document.getElementById('lamp-slider');
+
+slider.addEventListener('input', (e) => {
+
+const val = Number(e.target.value);
+
+const brightness = val / 100;
+
+const warmth = ((105 - val) / 50) * 0.28;
+
+document.documentElement.style.setProperty('--lamp-brightness', brightness.toFixed(2));
+
+document.documentElement.style.setProperty('--lamp-warmth', warmth.toFixed(2));
+
+});
+
 }
+
+
 
 function initKittyInteraction() {
-    const kitty = document.getElementById('kitty-companion');
-    const speech = document.getElementById('kitty-speech');
-    let idx = 0;
 
-    kitty.addEventListener('click', () => {
-        idx = (idx + 1) % KITTY_PHRASES.length;
-        speech.textContent = KITTY_PHRASES[idx];
-    });
+const kitty = document.getElementById('kitty-companion');
+
+const speech = document.getElementById('kitty-speech');
+
+let idx = 0;
+
+
+
+kitty.addEventListener('click', () => {
+
+idx = (idx + 1) % KITTY_PHRASES.length;
+
+speech.textContent = KITTY_PHRASES[idx];
+
+});
+
 }
 
-async function fetchViewerData() {
-    try {
-        const res = await fetch('/api/dias');
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const payload = await res.json();
 
-        const isFirstLoad = state.serverMonth === null;
-        state.daysData = payload.days || {};
-        state.maxUnlocked = payload.max_unlocked ?? 0;
-        state.serverMonth = payload.month;
-        state.serverDay = payload.day;
 
-        updateStatusPill();
-        renderCalendarGrid();
+const PUBLISHED_UP_TO_DAY = 5;
 
-        if (isFirstLoad) {
-            triggerSpecialDateCelebration(payload.month, payload.day);
-        }
-    } catch (err) {
-        console.error('Error cargando calendario:', err);
-    }
+
+
+// Completa o ajusta los nombres exactos de tus archivos dentro de ./static/uploads/
+
+const STATIC_DAYS_1_TO_5 = {
+
+1: {
+
+titulo: "El inicio de un mes especial",
+
+carta: "Talvez este inicio de mes significa para ti nuevos aires, me gustaría darte esta bienvenida con estas letras que te dedico a ti, puedes mirarlo como un regalo de cumpleaños, aunque de eso voy a hablarlo más adelante. Disfruta poder leerlo, espero que te guste. (posdata: algunos audios no me saldrán bien)",
+
+imagen: "./static/uploads/dia_1_images.jpg",
+
+audio: "./static/uploads/dia_1_20261204_194924.m4a"
+
+},
+
+2: {
+
+titulo: "Contraste de días y la perseverancia",
+
+carta: "Es claro que para ti talvez estos días me hayas sentido desganado o con muchas cosas encima. No te miento que si me he sentido cansado y pasaron unas que otras cosas que si me afectaron tanto en mis notas como en mi día a día. Pero si hay algo es que no me permitiría no darte algo por tu día especial.",
+
+imagen: "./static/uploads/dia_2_2cdd4741aa9c99678f644842231d3616.jpg",
+
+audio: "./static/uploads/dia_2_20261204_202214.m4a"
+
+},
+
+3: {
+
+titulo: "Una pequeña explicación",
+
+carta: "Talvez deba explicarte cómo funciona esto primero, pero decidí mostrarte lo antes primero para que puedas expresar tu genuina reacción ante este detalle que te puedo hacer. El proceso es simple y lo intentaré describir de manera sencilla. Es una interfaz, probablemente local o tipo aplicación donde tengo un código y desde ahí lo modifico, lo que tú vas a ver son las letras, imágenes y canciones todo con mucho respeto hacia ti.\r\nEl propósito es que te sientas cómoda leyéndolo, no sé si te voy a pasar el producto final o los primeros 5 días que serán por tu cumpleaños, pero lo haré de forma progresiva y que no se pueda saltar, ya veré como programarlo para que pueda seguir esto y darle unos detalles más, espero te guste.",
+
+imagen: "./static/uploads/dia_3_dia_3.jpg",
+
+audio: "./static/uploads/dia_3_20261204_204035.m4a"
+
+},
+
+4: {
+
+titulo: "La previa justo antes del evento principal",
+
+carta: "Talvez esta noche llegues a pensar mucho o celebrarlo o estar muy feliz, dependiendo como veas tú tu propio cumpleaños, a mí me gustaría poder apoyarte y entenderte, al lado tienes la foto de la luna justo el día que naciste. A veces también me pongo a pensar y profundizar mucho en lo que significa un cumpleaños, lo importante que es para uno y para otros no, lo que nos dice que cada año crecemos más y más, y como al pasar de los años hay personas que siguen acá y otras que se van. Si he decidido hacerte este detalle por el día de tu cumpleaños es de todo menos obligado por mí mismo, de verdad siento que es lo suficientemente importante el recordarte tu valor con este tipo de cosas porque algo que me gusta es poder buscar tu bien también. Aunque pienses que no es necesario o veas esto de otra manera, entiendo que hay veces que tenemos miedo, rechazo, emoción o ilusión con algunas cosas, es parte de nosotros, independientemente de lo que signifique para ti ese día, siempre tendrás a gente como yo, que sin importar el pasar del tiempo decidimos invertir parte de nosotros y nuestro esfuerzo para hacerte recordar siempre lo valiosa que eres. Nunca lo olvides sí?",
+
+imagen: "./static/uploads/dia_4_m-phase-5.webp",
+
+audio: "./static/uploads/dia_4_20261204_210230.m4a"
+
+},
+
+5: {
+
+titulo: "FELIZ FELIZ FELIZ MUY FELIZ CUMPLEAÑOSS",
+
+carta: "Con antelación a lo escrito el día anterior, te escribo esto como mi acto de presencia bajo las posibilidades de hoy en día, este proyecto lo he estado codeando antes de este día. Sin embargo, aun así, te respondo con la misma emoción que te puedo responder justo ese día que es especial para ti y en todos a los que les importa, no solo te indica que cumples años, hace recordar que un día como hoy viniste al mundo. Un día como hoy escribiste tu propia historia desde el comienzo, con dificultades o no, con pesares o no, con obstáculos o no, tu camino te ha llevado a este punto donde te encuentras, no es un sermón. Es una invitación a seguir intentándolo, a seguir esforzándote cada día, aun con personas que van y vienen, aún con gente que solo ha estado un rato y se fue, o con personas que a lo largo de años que conoces siguen ahí incluso si no importan tanto como antes. Reconozco y sé que pasaste por mucho hasta aquí y me alegra, me alegra de verdad que no te hayas rendido, aunque no te lo digo siempre, siempre voy a estar orgulloso de la mujer que te diriges a ser y ya eres. Incluso si siempre no puedo estar ahí siempre tengo esa intención de querer saber cómo estás, independientemente del trato que reciba, si me da una felicidad que te sientas y puedas mejorar cada vez más y más, recuerda, esta vida te va a poner retos que quiere que logres superarlos y tú más que nadie sabe lo capaz que eres y que un día todo aquello que sufriste, todo aquello que lloraste o lidiaste, lo recuerdes como algo que te hizo más fuerte que a pesar de eso no te rendiste y en base a eso diste frutos, porque sé que será así. A mí si me gustaría poder estar en cada logro, en cada caída, en cada éxito que logres de la manera que a ti más te resulte cómodo. No es por otras cosas malas ni que no tienen nada que ver, es por ese simple hecho tal como alguien se comportaría si le importase una persona es el estar presente para ese alguien por intención genuina. Feliz cumpleaños una vez más, para los años pasados, para este año y los años que vienen. De todo corazón espero que vayas a poder pasar bien este día o que lo hayas llegado a pasar bien, es muy probable que no esté en gran parte del día y no esté en físico, pero intentaré estar de otras maneras acompañándote y espiritualmente también. (la imagen es en sentido de humor, no es por faltar respeto, solo una pequeña muestra de afecto con algo que te gusta para ti).",
+
+imagen: "./static/uploads/dia_5_94b5a90294a8d0739e9dbbf864b0a5f6.jpg",
+
+audio: "./static/uploads/dia_5_20261204_213751.m4a"
+
+}
+
+};
+
+
+
+function getLimaNowParts() {
+
+const now = new Date();
+
+const formatter = new Intl.DateTimeFormat("en-CA", {
+
+timeZone: "America/Lima",
+
+year: "numeric",
+
+month: "2-digit",
+
+day: "2-digit",
+
+hour: "2-digit",
+
+minute: "2-digit",
+
+hour12: false
+
+});
+
+const parts = Object.fromEntries(
+
+formatter.formatToParts(now)
+
+.filter(p => p.type !== "literal")
+
+.map(p => [p.type, Number(p.value)])
+
+);
+
+return {
+
+year: parts.year,
+
+month: parts.month,
+
+day: parts.day,
+
+hour: parts.hour,
+
+minute: parts.minute
+
+};
+
+}
+
+
+
+function isDayUnlockedInLima(dayNum, lima) {
+
+if (dayNum > PUBLISHED_UP_TO_DAY) return false;
+
+if (lima.month > 12 || lima.year > 2026) return true;
+
+if (lima.month < 12) return false;
+
+
+
+if (lima.day > dayNum) return true;
+
+if (lima.day < dayNum) return false;
+
+
+
+// En el mismo día, se desbloquea a partir de las 00:20 hora Lima
+
+return lima.hour > 0 || (lima.hour === 0 && lima.minute >= 20);
+
+}
+
+
+
+function fetchViewerData() {
+
+const lima = getLimaNowParts();
+
+const isFirstLoad = state.serverMonth === null;
+
+const builtDays = {};
+
+let maxUnlocked = 0;
+
+
+
+for (let day = 1; day <= TOTAL_DAYS; day++) {
+
+const key = String(day);
+
+const raw = STATIC_DAYS_1_TO_5[key] || {};
+
+const inCurrentBatch = day <= PUBLISHED_UP_TO_DAY;
+
+const unlocked = isDayUnlockedInLima(day, lima);
+
+
+
+if (unlocked) maxUnlocked = day;
+
+
+
+builtDays[key] = {
+
+titulo: raw.titulo || `Recuerdo del día ${day}`,
+
+carta: raw.carta || "",
+
+imagen: raw.imagen || "",
+
+audio: raw.audio || "",
+
+unlocked,
+
+lock_reason: !inCurrentBatch ? "pending" : "time",
+
+unlock_label: `${String(day).padStart(2, "0")}/12 a las 00:20`
+
+};
+
+}
+
+
+
+state.daysData = builtDays;
+
+state.maxUnlocked = maxUnlocked;
+
+state.serverMonth = lima.month;
+
+state.serverDay = lima.day;
+
+
+
+updateStatusPill();
+
+renderCalendarGrid();
+
+
+
+if (isFirstLoad) {
+
+triggerSpecialDateCelebration(lima.month, lima.day);
+
+}
+
 }
 
 function updateStatusPill() {
-    const pill = document.getElementById('unlock-status-pill');
-    const unlockedCount = Object.values(state.daysData).filter(d => d.unlocked).length;
-    pill.textContent = `✦ ${unlockedCount} de ${TOTAL_DAYS} sobres abiertos`;
+
+const pill = document.getElementById('unlock-status-pill');
+
+const unlockedCount = Object.values(state.daysData).filter(d => d.unlocked).length;
+
+pill.textContent = `✦ ${unlockedCount} de ${TOTAL_DAYS} sobres abiertos`;
+
 }
+
+
 
 function renderCalendarGrid() {
-    const grid = document.getElementById('days-grid');
-    grid.innerHTML = '';
 
-    for (let day = 1; day <= TOTAL_DAYS; day++) {
-        const entry = state.daysData[String(day)] || { unlocked: false };
-        const isUnlocked = Boolean(entry.unlocked);
-        const sealIcon = isUnlocked ? (SPECIAL_DAYS.includes(day) ? '🦋' : '❄') : '🔒';
+const grid = document.getElementById('days-grid');
 
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = `envelope-card ${isUnlocked ? '' : 'locked'}`;
+grid.innerHTML = '';
 
-        if (isUnlocked) {
-            card.innerHTML = `
-                <div class="card-tape"></div>
-                <div class="card-top-row">
-                    <span class="env-number">${String(day).padStart(2, '0')}</span>
-                    <span class="wax-seal">${sealIcon}</span>
-                </div>
-                <p class="env-preview-title">${entry.titulo}</p>
-                <span class="env-cta">
-                    ABRIR CARTA →
-                    ${entry.imagen ? '📷' : ''}
-                    ${entry.audio ? '🎵' : ''}
-                </span>
-            `;
-            card.addEventListener('click', () => openDayModal(day));
-        } else {
-            const subLabel = entry.lock_reason === 'time'
-                ? `Disponible ${entry.unlock_label}`
-                : 'Aún escribiéndose con cariño...';
-            card.innerHTML = `
-                <div class="card-tape"></div>
-                <div class="card-top-row">
-                    <span class="env-number">${String(day).padStart(2, '0')}</span>
-                    <span class="wax-seal">${sealIcon}</span>
-                </div>
-                <p class="env-preview-title">${subLabel}</p>
-                <span class="env-cta">SOBRE SELLADO</span>
-            `;
-            card.addEventListener('click', () => handleLockedClick(card, day, entry));
-        }
 
-        grid.appendChild(card);
-    }
+
+for (let day = 1; day <= TOTAL_DAYS; day++) {
+
+const entry = state.daysData[String(day)] || { unlocked: false };
+
+const isUnlocked = Boolean(entry.unlocked);
+
+const sealIcon = isUnlocked ? (SPECIAL_DAYS.includes(day) ? '🦋' : '❄') : '🔒';
+
+
+
+const card = document.createElement('button');
+
+card.type = 'button';
+
+card.className = `envelope-card ${isUnlocked ? '' : 'locked'}`;
+
+
+
+if (isUnlocked) {
+
+card.innerHTML = `
+
+<div class="card-tape"></div>
+
+<div class="card-top-row">
+
+<span class="env-number">${String(day).padStart(2, '0')}</span>
+
+<span class="wax-seal">${sealIcon}</span>
+
+</div>
+
+<p class="env-preview-title">${entry.titulo}</p>
+
+<span class="env-cta">
+
+ABRIR CARTA →
+
+${entry.imagen ? '📷' : ''}
+
+${entry.audio ? '🎵' : ''}
+
+</span>
+
+`;
+
+card.addEventListener('click', () => openDayModal(day));
+
+} else {
+
+const subLabel = entry.lock_reason === 'time'
+
+? `Disponible ${entry.unlock_label}`
+
+: 'Aún escribiéndose con cariño...';
+
+card.innerHTML = `
+
+<div class="card-tape"></div>
+
+<div class="card-top-row">
+
+<span class="env-number">${String(day).padStart(2, '0')}</span>
+
+<span class="wax-seal">${sealIcon}</span>
+
+</div>
+
+<p class="env-preview-title">${subLabel}</p>
+
+<span class="env-cta">SOBRE SELLADO</span>
+
+`;
+
+card.addEventListener('click', () => handleLockedClick(card, day, entry));
+
 }
+
+
+
+grid.appendChild(card);
+
+}
+
+}
+
+
 
 let toastTimer = null;
+
 function handleLockedClick(cardEl, day, entry) {
-    cardEl.classList.remove('shake');
-    void cardEl.offsetWidth;
-    cardEl.classList.add('shake');
 
-    const toast = document.getElementById('locked-toast');
-    if (entry.lock_reason === 'time') {
-        toast.textContent = `🔒 El sobre ${String(day).padStart(2, '0')} se abre el ${day} de diciembre a partir de las 00:20.`;
-    } else {
-        toast.textContent = `🕯️ Este sobre se habilitará en orden cuando los días anteriores estén listos.`;
-    }
+cardEl.classList.remove('shake');
 
-    toast.classList.remove('hidden');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.add('hidden'), 3800);
+void cardEl.offsetWidth;
+
+cardEl.classList.add('shake');
+
+
+
+const toast = document.getElementById('locked-toast');
+
+if (entry.lock_reason === 'time') {
+
+toast.textContent = `🔒 El sobre ${String(day).padStart(2, '0')} se abre el ${day} de diciembre a partir de las 00:20.`;
+
+} else {
+
+toast.textContent = `🕯️ Este sobre se habilitará en orden cuando los días anteriores estén listos.`;
+
 }
+
+
+
+toast.classList.remove('hidden');
+
+clearTimeout(toastTimer);
+
+toastTimer = setTimeout(() => toast.classList.add('hidden'), 3800);
+
+}
+
+
 
 /* Animación de 1 minuto (60,000 ms) para 5 dic, 25 dic y 1 ene */
+
 function triggerSpecialDateCelebration(month, day) {
-    let config = null;
 
-    if (month === 12 && day === 5) {
-        config = {
-            tag: '05 DE DICIEMBRE · TU DÍA',
-            title: '¡Feliz Cumpleaños, Lucero! 🎂',
-            subtitle: 'Hoy celebramos tu vida, tu camino y todo lo increíble que eres.',
-            colors: ['#f4b8c8', '#d6cdea', '#ffe599', '#ffffff']
-        };
-    } else if (month === 12 && day === 25) {
-        config = {
-            tag: '25 DE DICIEMBRE · NAVIDAD',
-            title: '¡Feliz Navidad! 🎄✨',
-            subtitle: 'Que esta noche esté llena de paz, luz cálida y momentos bonitos.',
-            colors: ['#b8e0d2', '#f4b8c8', '#ffe599', '#ffffff']
-        };
-    } else if (month === 1 && day === 1) {
-        config = {
-            tag: '01 DE ENERO · NUEVO COMIENZO',
-            title: '¡Feliz Año Nuevo! 🎆✨',
-            subtitle: 'Por un año lleno de metas cumplidas, salud y mucha felicidad.',
-            colors: ['#ffe599', '#d6cdea', '#f4b8c8', '#b8e0d2']
-        };
-    }
+let config = null;
 
-    if (!config) return;
 
-    const overlay = document.getElementById('celebration-overlay');
-    const closeBtn = document.getElementById('close-celebration-btn');
-    document.getElementById('celebration-tag').textContent = config.tag;
-    document.getElementById('celebration-title').textContent = config.title;
-    document.getElementById('celebration-subtitle').textContent = config.subtitle;
 
-    overlay.classList.remove('hidden');
-    const stopParticles = startCelebrationParticles(config.colors);
+if (month === 12 && day === 5) {
 
-    const dismiss = () => {
-        stopParticles();
-        overlay.classList.add('hidden');
-    };
+config = {
 
-    closeBtn.addEventListener('click', dismiss, { once: true });
-    // Se cierra automáticamente tras 1 minuto exacto (60,000 ms)
-    setTimeout(dismiss, 60000);
+tag: '05 DE DICIEMBRE · TU DÍA',
+
+title: '¡Feliz Cumpleaños, Lucero! 🎂',
+
+subtitle: 'Hoy celebramos tu vida, tu camino y todo lo increíble que eres.',
+
+colors: ['#f4b8c8', '#d6cdea', '#ffe599', '#ffffff']
+
+};
+
+} else if (month === 12 && day === 25) {
+
+config = {
+
+tag: '25 DE DICIEMBRE · NAVIDAD',
+
+title: '¡Feliz Navidad! 🎄✨',
+
+subtitle: 'Que esta noche esté llena de paz, luz cálida y momentos bonitos.',
+
+colors: ['#b8e0d2', '#f4b8c8', '#ffe599', '#ffffff']
+
+};
+
+} else if (month === 1 && day === 1) {
+
+config = {
+
+tag: '01 DE ENERO · NUEVO COMIENZO',
+
+title: '¡Feliz Año Nuevo! 🎆✨',
+
+subtitle: 'Por un año lleno de metas cumplidas, salud y mucha felicidad.',
+
+colors: ['#ffe599', '#d6cdea', '#f4b8c8', '#b8e0d2']
+
+};
+
 }
+
+
+
+if (!config) return;
+
+
+
+const overlay = document.getElementById('celebration-overlay');
+
+const closeBtn = document.getElementById('close-celebration-btn');
+
+document.getElementById('celebration-tag').textContent = config.tag;
+
+document.getElementById('celebration-title').textContent = config.title;
+
+document.getElementById('celebration-subtitle').textContent = config.subtitle;
+
+
+
+overlay.classList.remove('hidden');
+
+const stopParticles = startCelebrationParticles(config.colors);
+
+
+
+const dismiss = () => {
+
+stopParticles();
+
+overlay.classList.add('hidden');
+
+};
+
+
+
+closeBtn.addEventListener('click', dismiss, { once: true });
+
+// Se cierra automáticamente tras 1 minuto exacto (60,000 ms)
+
+setTimeout(dismiss, 60000);
+
+}
+
+
 
 function startCelebrationParticles(colors) {
-    const canvas = document.getElementById('celebration-canvas');
-    const ctx = canvas.getContext('2d');
-    let running = true;
 
-    const resize = () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener('resize', resize);
+const canvas = document.getElementById('celebration-canvas');
 
-    const particles = Array.from({ length: 75 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height - canvas.height,
-        r: Math.random() * 4 + 2,
-        speedY: Math.random() * 1.6 + 0.7,
-        speedX: (Math.random() - 0.5) * 0.8,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: Math.random() * 0.6 + 0.4
-    }));
+const ctx = canvas.getContext('2d');
 
-    function animate() {
-        if (!running) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+let running = true;
 
-        for (const p of particles) {
-            p.y += p.speedY;
-            p.x += p.speedX;
-            if (p.y > canvas.height) {
-                p.y = -10;
-                p.x = Math.random() * canvas.width;
-            }
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = p.alpha;
-            ctx.fill();
-        }
-        requestAnimationFrame(animate);
-    }
 
-    animate();
 
-    return () => {
-        running = false;
-        window.removeEventListener('resize', resize);
-    };
+const resize = () => {
+
+canvas.width = window.innerWidth;
+
+canvas.height = window.innerHeight;
+
+};
+
+resize();
+
+window.addEventListener('resize', resize);
+
+
+
+const particles = Array.from({ length: 75 }, () => ({
+
+x: Math.random() * canvas.width,
+
+y: Math.random() * canvas.height - canvas.height,
+
+r: Math.random() * 4 + 2,
+
+speedY: Math.random() * 1.6 + 0.7,
+
+speedX: (Math.random() - 0.5) * 0.8,
+
+color: colors[Math.floor(Math.random() * colors.length)],
+
+alpha: Math.random() * 0.6 + 0.4
+
+}));
+
+
+
+function animate() {
+
+if (!running) return;
+
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+
+
+for (const p of particles) {
+
+p.y += p.speedY;
+
+p.x += p.speedX;
+
+if (p.y > canvas.height) {
+
+p.y = -10;
+
+p.x = Math.random() * canvas.width;
+
 }
+
+ctx.beginPath();
+
+ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+
+ctx.fillStyle = p.color;
+
+ctx.globalAlpha = p.alpha;
+
+ctx.fill();
+
+}
+
+requestAnimationFrame(animate);
+
+}
+
+
+
+animate();
+
+
+
+return () => {
+
+running = false;
+
+window.removeEventListener('resize', resize);
+
+};
+
+}
+
+
 
 function formatSeconds(sec) {
-    if (!Number.isFinite(sec)) return '0:00';
-    const mins = Math.floor(sec / 60);
-    const secs = Math.floor(sec % 60);
-    return `${mins}:${String(secs).padStart(2, '0')}`;
+
+if (!Number.isFinite(sec)) return '0:00';
+
+const mins = Math.floor(sec / 60);
+
+const secs = Math.floor(sec % 60);
+
+return `${mins}:${String(secs).padStart(2, '0')}`;
+
 }
+
+
 
 function initModalControls() {
-    const modal = document.getElementById('letter-modal');
-    const closeBtn = document.getElementById('close-modal-btn');
-    const audio = document.getElementById('modal-audio');
-    const playBtn = document.getElementById('play-pause-btn');
-    const progress = document.getElementById('audio-progress');
-    const timeLabel = document.getElementById('audio-time');
 
-    const closeModal = () => {
-        audio.pause();
-        playBtn.textContent = '▶';
-        modal.classList.add('hidden');
-    };
+const modal = document.getElementById('letter-modal');
 
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-    });
+const closeBtn = document.getElementById('close-modal-btn');
 
-    playBtn.addEventListener('click', () => {
-        if (audio.paused) {
-            audio.play();
-            playBtn.textContent = '❚❚';
-        } else {
-            audio.pause();
-            playBtn.textContent = '▶';
-        }
-    });
+const audio = document.getElementById('modal-audio');
 
-    audio.addEventListener('loadedmetadata', () => {
-        timeLabel.textContent = `0:00 / ${formatSeconds(audio.duration)}`;
-    });
+const playBtn = document.getElementById('play-pause-btn');
 
-    audio.addEventListener('timeupdate', () => {
-        if (audio.duration) {
-            progress.value = (audio.currentTime / audio.duration) * 100;
-            timeLabel.textContent = `${formatSeconds(audio.currentTime)} / ${formatSeconds(audio.duration)}`;
-        }
-    });
+const progress = document.getElementById('audio-progress');
 
-    audio.addEventListener('ended', () => {
-        playBtn.textContent = '▶';
-        progress.value = 0;
-    });
+const timeLabel = document.getElementById('audio-time');
 
-    progress.addEventListener('input', () => {
-        if (audio.duration) {
-            audio.currentTime = (progress.value / 100) * audio.duration;
-        }
-    });
+
+
+const closeModal = () => {
+
+audio.pause();
+
+playBtn.textContent = '▶';
+
+modal.classList.add('hidden');
+
+};
+
+
+
+closeBtn.addEventListener('click', closeModal);
+
+modal.addEventListener('click', (e) => {
+
+if (e.target === modal) closeModal();
+
+});
+
+
+
+playBtn.addEventListener('click', () => {
+
+if (audio.paused) {
+
+audio.play();
+
+playBtn.textContent = '❚❚';
+
+} else {
+
+audio.pause();
+
+playBtn.textContent = '▶';
+
 }
 
+});
+
+
+
+audio.addEventListener('loadedmetadata', () => {
+
+timeLabel.textContent = `0:00 / ${formatSeconds(audio.duration)}`;
+
+});
+
+
+
+audio.addEventListener('timeupdate', () => {
+
+if (audio.duration) {
+
+progress.value = (audio.currentTime / audio.duration) * 100;
+
+timeLabel.textContent = `${formatSeconds(audio.currentTime)} / ${formatSeconds(audio.duration)}`;
+
+}
+
+});
+
+
+
+audio.addEventListener('ended', () => {
+
+playBtn.textContent = '▶';
+
+progress.value = 0;
+
+});
+
+
+
+progress.addEventListener('input', () => {
+
+if (audio.duration) {
+
+audio.currentTime = (progress.value / 100) * audio.duration;
+
+}
+
+});
+
+}
+
+
+
 function openDayModal(day) {
-    const entry = state.daysData[String(day)];
-    if (!entry || !entry.unlocked) return;
 
-    state.currentDay = day;
-    const paddedDay = String(day).padStart(2, '0');
-    const titleText = entry.titulo || `Recuerdo del día ${day}`;
+const entry = state.daysData[String(day)];
 
-    document.getElementById('modal-day-seal').textContent = day;
-    document.getElementById('modal-day-badge').textContent = `NOCHE ${paddedDay} · DICIEMBRE`;
-    document.getElementById('modal-title').textContent = titleText;
-    document.getElementById('modal-letter-text').textContent = entry.carta;
+if (!entry || !entry.unlocked) return;
 
-    const polaroid = document.getElementById('polaroid-wrapper');
-    const imgEl = document.getElementById('modal-image');
-    const captionEl = document.getElementById('polaroid-caption');
-    if (entry.imagen) {
-        imgEl.src = entry.imagen;
-        captionEl.textContent = `Noche ${paddedDay} · ${titleText}`;
-        polaroid.classList.remove('hidden');
-    } else {
-        polaroid.classList.add('hidden');
-    }
 
-    const audioBox = document.getElementById('audio-box');
-    const audioEl = document.getElementById('modal-audio');
-    const playBtn = document.getElementById('play-pause-btn');
-    const trackTitle = document.getElementById('audio-track-title');
-    const timeLabel = document.getElementById('audio-time');
 
-    audioEl.pause();
-    playBtn.textContent = '▶';
-    timeLabel.textContent = '0:00 / 0:00';
+state.currentDay = day;
 
-    if (entry.audio) {
-        audioEl.src = entry.audio;
-        trackTitle.textContent = `Nota de voz #${day} · ${titleText}`;
-        audioBox.classList.remove('hidden');
-    } else {
-        audioEl.removeAttribute('src');
-        audioBox.classList.add('hidden');
-    }
+const paddedDay = String(day).padStart(2, '0');
 
-    document.getElementById('letter-modal').classList.remove('hidden');
+const titleText = entry.titulo || `Recuerdo del día ${day}`;
+
+
+
+document.getElementById('modal-day-seal').textContent = day;
+
+document.getElementById('modal-day-badge').textContent = `NOCHE ${paddedDay} · DICIEMBRE`;
+
+document.getElementById('modal-title').textContent = titleText;
+
+document.getElementById('modal-letter-text').textContent = entry.carta;
+
+
+
+const polaroid = document.getElementById('polaroid-wrapper');
+
+const imgEl = document.getElementById('modal-image');
+
+const captionEl = document.getElementById('polaroid-caption');
+
+if (entry.imagen) {
+
+imgEl.src = entry.imagen;
+
+captionEl.textContent = `Noche ${paddedDay} · ${titleText}`;
+
+polaroid.classList.remove('hidden');
+
+} else {
+
+polaroid.classList.add('hidden');
+
+}
+
+
+
+const audioBox = document.getElementById('audio-box');
+
+const audioEl = document.getElementById('modal-audio');
+
+const playBtn = document.getElementById('play-pause-btn');
+
+const trackTitle = document.getElementById('audio-track-title');
+
+const timeLabel = document.getElementById('audio-time');
+
+
+
+audioEl.pause();
+
+playBtn.textContent = '▶';
+
+timeLabel.textContent = '0:00 / 0:00';
+
+
+
+if (entry.audio) {
+
+audioEl.src = entry.audio;
+
+trackTitle.textContent = `Nota de voz #${day} · ${titleText}`;
+
+audioBox.classList.remove('hidden');
+
+} else {
+
+audioEl.removeAttribute('src');
+
+audioBox.classList.add('hidden');
+
+}
+
+
+
+document.getElementById('letter-modal').classList.remove('hidden');
+
 }
