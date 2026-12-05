@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Adviento ✦ Para Ti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Capa de celebración de 60 segundos para 5 dic, 25 dic y 1 ene -->
+    <div id="celebration-overlay" class="celebration-overlay hidden" aria-live="polite">
+        <canvas id="celebration-canvas"></canvas>
+        <div class="celebration-banner">
+            <span id="celebration-tag" class="celebration-tag">MOMENTO ESPECIAL</span>
+            <h2 id="celebration-title">¡Feliz Cumpleaños!</h2>
+            <p id="celebration-subtitle">Que cada instante de este día brille para ti 🎀</p>
+            <button id="close-celebration-btn" type="button" class="btn-celebration-close">
+                Continuar a mis sobres ✦
+            </button>
+        </div>
+    </div>
+
+    <!-- Capa ambiental que regula calidez y brillo para madrugada -->
+    <div id="ambient-filter" class="ambient-wrapper">
+        <header class="top-bar">
+            <div class="title-tag">
+                <span class="stamp">ESTE ES UN REGALO DE MI PARTE</span>
+                <h1>Feliz Navidad &amp; Feliz Cumpleaños</h1>
+            </div>
+
+            <div class="controls-cluster">
+                <span id="unlock-status-pill" class="status-pill">Cargando fecha...</span>
+                <label class="lamp-control" for="lamp-slider" title="Ajusta la luz cálida para leer de madrugada">
+                    <span>🕯️ Luz de lámpara</span>
+                    <input type="range" id="lamp-slider" min="55" max="105" value="95">
+                </label>
+            </div>
+        </header>
+
+        <main class="stage">
+            <section class="tree-corner" aria-label="Rincón navideño con árbol y Hello Kitty">
+                <div class="window-frame">
+                    <div class="night-sky-stars"></div>
+
+                    <svg class="christmas-tree" viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="treeGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ffe599" stop-opacity="0.28"/>
+                                <stop offset="100%" stop-color="#ffe599" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="160" cy="210" r="155" fill="url(#treeGlow)"/>
+                        <rect x="142" y="345" width="36" height="48" rx="4" fill="#4a3228"/>
+                        <ellipse cx="160" cy="395" rx="75" ry="12" fill="rgba(244, 184, 200, 0.14)"/>
+
+                        <polygon points="160,42 82,155 238,155" fill="#2d473e" stroke="#45695d" stroke-width="2"/>
+                        <polygon points="160,105 62,245 258,245" fill="#263d35" stroke="#45695d" stroke-width="2"/>
+                        <polygon points="160,175 42,348 278,348" fill="#1f332c" stroke="#45695d" stroke-width="2"/>
+
+                        <path d="M105,135 Q160,162 215,135" fill="none" stroke="#f4b8c8" stroke-width="2" stroke-dasharray="4 4" opacity="0.75"/>
+                        <path d="M82,222 Q160,258 238,222" fill="none" stroke="#d6cdea" stroke-width="2" stroke-dasharray="4 4" opacity="0.75"/>
+                        <path d="M62,315 Q160,355 258,315" fill="none" stroke="#ffe599" stroke-width="2" stroke-dasharray="4 4" opacity="0.75"/>
+
+                        <polygon class="tree-star" points="160,14 167,31 185,31 171,42 176,59 160,49 144,59 149,42 135,31 153,31" fill="#ffe599"/>
+
+                        <circle class="bulb bulb-1" cx="145" cy="95" r="5" fill="#ffe599"/>
+                        <circle class="bulb bulb-2" cx="178" cy="118" r="5" fill="#f4b8c8"/>
+                        <circle class="bulb bulb-3" cx="122" cy="140" r="5" fill="#b8e0d2"/>
+                        <circle class="bulb bulb-1" cx="195" cy="145" r="5" fill="#d6cdea"/>
+                        <circle class="bulb bulb-2" cx="155" cy="175" r="5.5" fill="#ffe599"/>
+                        <circle class="bulb bulb-3" cx="110" cy="205" r="5.5" fill="#f4b8c8"/>
+                        <circle class="bulb bulb-1" cx="205" cy="210" r="5.5" fill="#b8e0d2"/>
+                        <circle class="bulb bulb-2" cx="88" cy="238" r="5.5" fill="#ffe599"/>
+                        <circle class="bulb bulb-3" cx="165" cy="235" r="5.5" fill="#d6cdea"/>
+                        <circle class="bulb bulb-1" cx="228" cy="240" r="5.5" fill="#f4b8c8"/>
+                        <circle class="bulb bulb-2" cx="125" cy="285" r="6" fill="#ffe599"/>
+                        <circle class="bulb bulb-3" cx="190" cy="292" r="6" fill="#b8e0d2"/>
+                        <circle class="bulb bulb-1" cx="75" cy="328" r="6" fill="#f4b8c8"/>
+                        <circle class="bulb bulb-2" cx="155" cy="332" r="6" fill="#ffe599"/>
+                        <circle class="bulb bulb-3" cx="242" cy="330" r="6" fill="#d6cdea"/>
+                    </svg>
+
+                    <div id="kitty-companion" class="kitty-box" role="button" tabindex="0" title="Haz clic en Hello Kitty">
+                        <div id="kitty-speech" class="speech-bubble">
+                            Cada día a las 00:20 se abre un nuevo sobre para ti 🎀
+                        </div>
+                        <div id="kitty-speech_1" class="speech-bubble">
+                            (si lees esto la primera vez me gustaría también que te pongas al día, probablemente hayan pasado 5 días)
+                        </div>
+                        <svg class="hello-kitty-svg" viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M52,98 C45,125 45,138 55,140 L105,140 C115,138 115,125 108,98 Z" fill="#f4b8c8" stroke="#3b2d38" stroke-width="2.5"/>
+                            <ellipse cx="80" cy="99" rx="18" ry="6" fill="#fdf6ec" stroke="#3b2d38" stroke-width="2"/>
+                            <ellipse cx="64" cy="141" rx="11" ry="6" fill="#fdf6ec" stroke="#3b2d38" stroke-width="2.5"/>
+                            <ellipse cx="96" cy="141" rx="11" ry="6" fill="#fdf6ec" stroke="#3b2d38" stroke-width="2.5"/>
+                            <ellipse cx="45" cy="112" rx="9" ry="7" fill="#fdf6ec" stroke="#3b2d38" stroke-width="2.5"/>
+                            <ellipse cx="115" cy="112" rx="9" ry="7" fill="#fdf6ec" stroke="#3b2d38" stroke-width="2.5"/>
+                            <path d="M40,62 C36,42 42,24 48,24 C53,24 58,34 62,38 C74,35 86,35 98,38 C102,34 107,24 112,24 C118,24 124,42 120,62 C124,84 106,98 80,98 C54,98 36,84 40,62 Z" fill="#fdf6ec" stroke="#3b2d38" stroke-width="2.5"/>
+                            <ellipse cx="60" cy="68" rx="4" ry="5.5" fill="#2b2129"/>
+                            <ellipse cx="100" cy="68" rx="4" ry="5.5" fill="#2b2129"/>
+                            <ellipse cx="80" cy="75" rx="4.5" ry="3.2" fill="#ffe599" stroke="#3b2d38" stroke-width="1.8"/>
+                            <line x1="26" y1="62" x2="43" y2="65" stroke="#3b2d38" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="24" y1="72" x2="42" y2="72" stroke="#3b2d38" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="27" y1="82" x2="44" y2="79" stroke="#3b2d38" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="134" y1="62" x2="117" y2="65" stroke="#3b2d38" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="136" y1="72" x2="118" y2="72" stroke="#3b2d38" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="133" y1="82" x2="116" y2="79" stroke="#3b2d38" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M98,34 C90,22 83,28 89,40 C83,48 93,54 101,44 Z" fill="#f4b8c8" stroke="#3b2d38" stroke-width="2.2"/>
+                            <path d="M111,39 C123,32 126,42 115,49 C117,59 106,59 105,47 Z" fill="#f4b8c8" stroke="#3b2d38" stroke-width="2.2"/>
+                            <circle cx="103" cy="42" r="5.5" fill="#d6cdea" stroke="#3b2d38" stroke-width="2.2"/>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <section class="calendar-board" aria-label="Calendario de cartas">
+                <div class="board-header">
+                    <p class="handwritten-note">Cada sobre guarda unas palabras para que puedas recordarlas en el día, imágenes y notas de voz...</p>
+                </div>
+                <div id="days-grid" class="days-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL DE LECTURA (Solo lectura, sin editor) -->
+    <div id="letter-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="letter-sheet">
+            <div class="sheet-tape sheet-tape-left"></div>
+            <div class="sheet-tape sheet-tape-right"></div>
+
+            <button id="close-modal-btn" class="close-btn" type="button" aria-label="Cerrar carta">✕</button>
+
+            <div class="letter-top-meta">
+                <div id="modal-day-seal" class="wax-seal-large">1</div>
+                <div>
+                    <span id="modal-day-badge" class="day-subtitle">NOCHE 01 · DICIEMBRE</span>
+                    <h2 id="modal-title" class="letter-title">Título del recuerdo</h2>
+                </div>
+            </div>
+
+            <hr class="header-rule">
+
+            <div class="letter-body-layout">
+                <div id="polaroid-wrapper" class="polaroid-card hidden">
+                    <div class="washi-tape"></div>
+                    <img id="modal-image" src="" alt="Recuerdo del día">
+                    <p id="polaroid-caption" class="polaroid-caption">Noche 01 · Recuerdo</p>
+                </div>
+
+                <div class="letter-text-column">
+                    <div id="modal-letter-text" class="lined-paper"></div>
+                    <p class="letter-signature">— Hecho con la mucha estima que tengo 🎀</p>
+                </div>
+            </div>
+
+            <div id="audio-box" class="vintage-player hidden">
+                <button id="play-pause-btn" type="button" class="play-btn">▶</button>
+                <div class="track-info">
+                    <div class="track-header">
+                        <span id="audio-track-title" class="track-label">Nota de voz</span>
+                        <span id="audio-time" class="track-time">0:00 / 0:00</span>
+                    </div>
+                    <input type="range" id="audio-progress" aria-label="Progreso del audio" value="0" min="0" max="100">
+                </div>
+                <audio id="modal-audio"></audio>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aviso sutil cuando intenta abrir un sobre aún sellado -->
+    <div id="locked-toast" class="locked-toast hidden"></div>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>
