@@ -96,72 +96,82 @@ speech.textContent = KITTY_PHRASES[idx];
 
 
 
-const PUBLISHED_UP_TO_DAY = 5;
+const PUBLISHED_UP_TO_DAY = 10;
 
 
 
 // Completa o ajusta los nombres exactos de tus archivos dentro de ./static/uploads/
 
-const STATIC_DAYS_1_TO_5 = {
+const STATIC_DAYS_1_TO_10 = {
 
 1: {
-
-titulo: "El inicio de un mes especial",
-
-carta: "Talvez este inicio de mes significa para ti nuevos aires, me gustaría darte esta bienvenida con estas letras que te dedico a ti, puedes mirarlo como un regalo de cumpleaños, aunque de eso voy a hablarlo más adelante. Disfruta poder leerlo, espero que te guste. (posdata: algunos audios no me saldrán bien)",
-
-imagen: "./static/uploads/dia_1_images.jpg",
-
-audio: "./static/uploads/dia_1_20261204_194924.m4a"
-
+  titulo: "El inicio de un mes especial",
+  carta: "Talvez este inicio de mes significa para ti nuevos aires, me gustaría darte esta bienvenida con estas letras que te dedico a ti, puedes mirarlo como un regalo de cumpleaños, aunque de eso voy a hablarlo más adelante. Disfruta poder leerlo, espero que te guste. (posdata: algunos audios no me saldrán bien)",
+  imagen: "./static/uploads/dia_1_images.jpg",
+  audio: "./static/uploads/dia_1_20261204_194924.m4a"
 },
 
 2: {
-
-titulo: "Contraste de días y la perseverancia",
-
-carta: "Es claro que para ti talvez estos días me hayas sentido desganado o con muchas cosas encima. No te miento que si me he sentido cansado y pasaron unas que otras cosas que si me afectaron tanto en mis notas como en mi día a día. Pero si hay algo es que no me permitiría no darte algo por tu día especial.",
-
-imagen: "./static/uploads/dia_2_2cdd4741aa9c99678f644842231d3616.jpg",
-
-audio: "./static/uploads/dia_2_20261204_202214.m4a"
-
+  titulo: "Contraste de días y la perseverancia",
+  carta: "Es claro que para ti talvez estos días me hayas sentido desganado o con muchas cosas encima. No te miento que si me he sentido cansado y pasaron unas que otras cosas que si me afectaron tanto en mis notas como en mi día a día. Pero si hay algo es que no me permitiría no darte algo por tu día especial.",
+  imagen: "./static/uploads/dia_2_2cdd4741aa9c99678f644842231d3616.jpg",
+  audio: "./static/uploads/dia_2_20261204_202214.m4a"
 },
 
 3: {
-
-titulo: "Una pequeña explicación",
-
-carta: "Talvez deba explicarte cómo funciona esto primero, pero decidí mostrarte lo antes primero para que puedas expresar tu genuina reacción ante este detalle que te puedo hacer. El proceso es simple y lo intentaré describir de manera sencilla. Es una interfaz, probablemente local o tipo aplicación donde tengo un código y desde ahí lo modifico, lo que tú vas a ver son las letras, imágenes y canciones todo con mucho respeto hacia ti.\r\nEl propósito es que te sientas cómoda leyéndolo, no sé si te voy a pasar el producto final o los primeros 5 días que serán por tu cumpleaños, pero lo haré de forma progresiva y que no se pueda saltar, ya veré como programarlo para que pueda seguir esto y darle unos detalles más, espero te guste.",
-
-imagen: "./static/uploads/dia_3_dia_3.jpg",
-
-audio: "./static/uploads/dia_3_20261204_204035.m4a"
-
+  titulo: "Una pequeña explicación",
+  carta: "Talvez deba explicarte cómo funciona esto primero, pero decidí mostrarte lo antes primero para que puedas expresar tu genuina reacción ante este detalle que te puedo hacer. El proceso es simple y lo intentaré describir de manera sencilla. Es una interfaz, probablemente local o tipo aplicación donde tengo un código y desde ahí lo modifico, lo que tú vas a ver son las letras, imágenes y canciones todo con mucho respeto hacia ti.\r\nEl propósito es que te sientas cómoda leyéndolo, no sé si te voy a pasar el producto final o los primeros 5 días que serán por tu cumpleaños, pero lo haré de forma progresiva y que no se pueda saltar, ya veré como programarlo para que pueda seguir esto y darle unos detalles más, espero te guste.",
+  imagen: "./static/uploads/dia_3_dia_3.jpg",
+  audio: "./static/uploads/dia_3_20261204_204035.m4a"
 },
 
 4: {
-
-titulo: "La previa justo antes del evento principal",
-
-carta: "Talvez esta noche llegues a pensar mucho o celebrarlo o estar muy feliz, dependiendo como veas tú tu propio cumpleaños, a mí me gustaría poder apoyarte y entenderte, al lado tienes la foto de la luna justo el día que naciste. A veces también me pongo a pensar y profundizar mucho en lo que significa un cumpleaños, lo importante que es para uno y para otros no, lo que nos dice que cada año crecemos más y más, y como al pasar de los años hay personas que siguen acá y otras que se van. Si he decidido hacerte este detalle por el día de tu cumpleaños es de todo menos obligado por mí mismo, de verdad siento que es lo suficientemente importante el recordarte tu valor con este tipo de cosas porque algo que me gusta es poder buscar tu bien también. Aunque pienses que no es necesario o veas esto de otra manera, entiendo que hay veces que tenemos miedo, rechazo, emoción o ilusión con algunas cosas, es parte de nosotros, independientemente de lo que signifique para ti ese día, siempre tendrás a gente como yo, que sin importar el pasar del tiempo decidimos invertir parte de nosotros y nuestro esfuerzo para hacerte recordar siempre lo valiosa que eres. Nunca lo olvides sí?",
-
-imagen: "./static/uploads/dia_4_m-phase-5.webp",
-
-audio: "./static/uploads/dia_4_20261204_210230.m4a"
-
+  titulo: "La previa justo antes del evento principal",
+  carta: "Talvez esta noche llegues a pensar mucho o celebrarlo o estar muy feliz, dependiendo como veas tú tu propio cumpleaños, a mí me gustaría poder apoyarte y entenderte, al lado tienes la foto de la luna justo el día que naciste. A veces también me pongo a pensar y profundizar mucho en lo que significa un cumpleaños, lo importante que es para uno y para otros no, lo que nos dice que cada año crecemos más y más, y como al pasar de los años hay personas que siguen acá y otras que se van. Si he decidido hacerte este detalle por el día de tu cumpleaños es de todo menos obligado por mí mismo, de verdad siento que es lo suficientemente importante el recordarte tu valor con este tipo de cosas porque algo que me gusta es poder buscar tu bien también. Aunque pienses que no es necesario o veas esto de otra manera, entiendo que hay veces que tenemos miedo, rechazo, emoción o ilusión con algunas cosas, es parte de nosotros, independientemente de lo que signifique para ti ese día, siempre tendrás a gente como yo, que sin importar el pasar del tiempo decidimos invertir parte de nosotros y nuestro esfuerzo para hacerte recordar siempre lo valiosa que eres. Nunca lo olvides sí?",
+  imagen: "./static/uploads/dia_4_m-phase-5.webp",
+  audio: "./static/uploads/dia_4_20261204_210230.m4a"
 },
 
 5: {
+  titulo: "FELIZ FELIZ FELIZ MUY FELIZ CUMPLEAÑOSS",
+  carta: "Con antelación a lo escrito el día anterior, te escribo esto como mi acto de presencia bajo las posibilidades de hoy en día, este proyecto lo he estado codeando antes de este día. Sin embargo, aun así, te respondo con la misma emoción que te puedo responder justo ese día que es especial para ti y en todos a los que les importa, no solo te indica que cumples años, hace recordar que un día como hoy viniste al mundo. Un día como hoy escribiste tu propia historia desde el comienzo, con dificultades o no, con pesares o no, con obstáculos o no, tu camino te ha llevado a este punto donde te encuentras, no es un sermón. Es una invitación a seguir intentándolo, a seguir esforzándote cada día, aun con personas que van y vienen, aún con gente que solo ha estado un rato y se fue, o con personas que a lo largo de años que conoces siguen ahí incluso si no importan tanto como antes. Reconozco y sé que pasaste por mucho hasta aquí y me alegra, me alegra de verdad que no te hayas rendido, aunque no te lo digo siempre, siempre voy a estar orgulloso de la mujer que te diriges a ser y ya eres. Incluso si siempre no puedo estar ahí siempre tengo esa intención de querer saber cómo estás, independientemente del trato que reciba, si me da una felicidad que te sientas y puedas mejorar cada vez más y más, recuerda, esta vida te va a poner retos que quiere que logres superarlos y tú más que nadie sabe lo capaz que eres y que un día todo aquello que sufriste, todo aquello que lloraste o lidiaste, lo recuerdes como algo que te hizo más fuerte que a pesar de eso no te rendiste y en base a eso diste frutos, porque sé que será así. A mí si me gustaría poder estar en cada logro, en cada caída, en cada éxito que logres de la manera que a ti más te resulte cómodo. No es por otras cosas malas ni que no tienen nada que ver, es por ese simple hecho tal como alguien se comportaría si le importase una persona es el estar presente para ese alguien por intención genuina. Feliz cumpleaños una vez más, para los años pasados, para este año y los años que vienen. De todo corazón espero que vayas a poder pasar bien este día o que lo hayas llegado a pasar bien, es muy probable que no esté en gran parte del día y no esté en físico, pero intentaré estar de otras maneras acompañándote y espiritualmente también. (la imagen es en sentido de humor, no es por faltar respeto, solo una pequeña muestra de afecto con algo que te gusta para ti).",
+  imagen: "./static/uploads/dia_5_94b5a90294a8d0739e9dbbf864b0a5f6.jpg",
+  audio: "./static/uploads/dia_5_20261204_213751.m4a"
+},
 
-titulo: "FELIZ FELIZ FELIZ MUY FELIZ CUMPLEAÑOSS",
+6: {
+  titulo: "Nuevas oportunidades para un nuevo número",
+  carta: "Hoy es tu primer día teniendo 21 años, la verdad me da alegría el ver que los dos crezcamos, me gustaría de verdad acompañarte en cada momento de tu vida posible y que estés de acuerdo en eso. Mientras tanto espero que sigas disfrutando de estas letras. (esta imagen por más que también tenga sentido gracioso es como un aire para ti y que puedas motivarte a decidir mejor el rumbo de tu vida, justo como el perrito se mira al espejo).",
+  imagen: "./static/uploads/dia_6_dia_6.jpg",
+  audio: "./static/uploads/dia_6_20261207_005610.m4a"
+},
 
-carta: "Con antelación a lo escrito el día anterior, te escribo esto como mi acto de presencia bajo las posibilidades de hoy en día, este proyecto lo he estado codeando antes de este día. Sin embargo, aun así, te respondo con la misma emoción que te puedo responder justo ese día que es especial para ti y en todos a los que les importa, no solo te indica que cumples años, hace recordar que un día como hoy viniste al mundo. Un día como hoy escribiste tu propia historia desde el comienzo, con dificultades o no, con pesares o no, con obstáculos o no, tu camino te ha llevado a este punto donde te encuentras, no es un sermón. Es una invitación a seguir intentándolo, a seguir esforzándote cada día, aun con personas que van y vienen, aún con gente que solo ha estado un rato y se fue, o con personas que a lo largo de años que conoces siguen ahí incluso si no importan tanto como antes. Reconozco y sé que pasaste por mucho hasta aquí y me alegra, me alegra de verdad que no te hayas rendido, aunque no te lo digo siempre, siempre voy a estar orgulloso de la mujer que te diriges a ser y ya eres. Incluso si siempre no puedo estar ahí siempre tengo esa intención de querer saber cómo estás, independientemente del trato que reciba, si me da una felicidad que te sientas y puedas mejorar cada vez más y más, recuerda, esta vida te va a poner retos que quiere que logres superarlos y tú más que nadie sabe lo capaz que eres y que un día todo aquello que sufriste, todo aquello que lloraste o lidiaste, lo recuerdes como algo que te hizo más fuerte que a pesar de eso no te rendiste y en base a eso diste frutos, porque sé que será así. A mí si me gustaría poder estar en cada logro, en cada caída, en cada éxito que logres de la manera que a ti más te resulte cómodo. No es por otras cosas malas ni que no tienen nada que ver, es por ese simple hecho tal como alguien se comportaría si le importase una persona es el estar presente para ese alguien por intención genuina. Feliz cumpleaños una vez más, para los años pasados, para este año y los años que vienen. De todo corazón espero que vayas a poder pasar bien este día o que lo hayas llegado a pasar bien, es muy probable que no esté en gran parte del día y no esté en físico, pero intentaré estar de otras maneras acompañándote y espiritualmente también. (la imagen es en sentido de humor, no es por faltar respeto, solo una pequeña muestra de afecto con algo que te gusta para ti).",
+7: {
+  titulo: "Inicio de Semana",
+  carta: "Buenos días, buenas tardes, buenas noches, buenas madrugadas, te deseo un buen momento sea cual sea el momento cuando me lo escribas. Como tal lo dice este título inicia una nueva semana, tómalo como un día con nuevas posibilidades, ya sea de mejorar en tus estudios, empezar a cuidarte mejor, a hacer eso que querías hacer siempre, poder trabajar y comprarte cosas que quieras y mucho más, recuerda que siempre voy a estar apoyándote desde mis posibilidades, siempre buscaré tu bienestar.",
+  imagen: "./static/uploads/dia_7_xiao-xiao.gif",
+  audio: "./static/uploads/dia_7_20261207_011939.m4a"
+},
 
-imagen: "./static/uploads/dia_5_94b5a90294a8d0739e9dbbf864b0a5f6.jpg",
+8: {
+  titulo: "¿Cómo serían estos días?",
+  carta: "El significado de este título es que como se sabe estas cartas son anacrónicas, es decir, son escritas uno o más días antes de cuando están por salir, es por eso que tal vez una de mis letras pueda sonar de manera diferente según el día en el que te encuentres o en el momento que vuelvas a leerlo. Ante esto, buscaré ser más compasivo y conectado hacia ti desde mis posibilidades:\r\nSea cual sea la situación me gustaría recordarte que muchas veces tiene que llover fuerte para poder tener un arcoíris muy bonito, incluso si hoy sientes que puede haber cosas mal en tu vida, te invito a confiar y tener esperanza y el valor suficiente como para cambiar esa situación, todo está en tus posibilidades y solo tu debes creer en ti.",
+  imagen: "./static/uploads/dia_8_24e66ce67a0a25404bd0f45d6e63de1d.jpg",
+  audio: "./static/uploads/dia_8_20261207_005959.m4a"
+},
 
-audio: "./static/uploads/dia_5_20261204_213751.m4a"
+9: {
+  titulo: "Un poco de chocolate caliente para el alma",
+  carta: "Es una frase que mi profesor de física nos solía dar como motivación para seguir estudiando nuestras carreras y lograr nuestros sueños. Aunque el mensaje guarda más correlación con el otro día, me gustaría poder dejarte a ti una frase a pesar de que talvez no me pueda salir bien.\r\nEn esta vida puede pasar de todo, gente que te cae bien, gente que te cae mal, gente que te lastima y te acompaña, pero lo que nunca se puede manipular es tu ser mismo, no hay nada más importante que ti que tu propio ser, englobando lo que significas con tus atributos y tus defectos. No está mal aceptar que tienes errores. No está mal que quieras lidiar tus problemas sola. No está mal que pidas ayuda en algunas situaciones. No está mal mostrar vulnerabilidad si es propio de nuestra humanidad. Lo único que está mal es que dejes de ser tú misma y eso solo lo decides tú y siempre tú. Me importas mucho y estas cartas no hacen más que confirmártelo una vez más.",
+  imagen: "./static/uploads/dia_9_dia_9.jpg",
+  audio: "./static/uploads/dia_9_20261207_013448.m4a"
+},
 
+10: {
+  titulo: "¿Y yo?",
+  carta: "Aunque te lo preguntes poco qué hay acerca de mi situación, la verdad no es un tema por el cual juzgar, depende más de ti y yo busco tu bienestar. Sin manchar más de lo que son estas cartas para ti, si me gustaría avisarte que talvez en estos días me encuentre descansando de lo que significó este año para mi o talvez me encuentre haciendo otras cosas como ayudar trabajando o viendo que puedo seguir haciendo más para crecer en mi carrera, la cosa es que a pesar de lo que pueda hacer no me voy a olvidar de siempre preguntarte por ti, estando siempre accesible a lo que puedas necesitar o al apoyo que puedas querer en todo momento, las razones? no hay una en específico, solamente me gusta ser así contigo independientemente de cómo tomes eso. Espero de verdad te encuentres bien.",
+  imagen: "./static/uploads/dia_10_a0f6d8722e2ca13e433591c68bc5401f.jpg",
+  audio: "./static/uploads/dia_10_20261207_014309.m4a"
 }
 
 };
@@ -258,7 +268,7 @@ for (let day = 1; day <= TOTAL_DAYS; day++) {
 
 const key = String(day);
 
-const raw = STATIC_DAYS_1_TO_5[key] || {};
+const raw = STATIC_DAYS_1_TO_10[key] || {};
 
 const inCurrentBatch = day <= PUBLISHED_UP_TO_DAY;
 
