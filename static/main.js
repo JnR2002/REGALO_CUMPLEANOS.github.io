@@ -96,13 +96,13 @@ speech.textContent = KITTY_PHRASES[idx];
 
 
 
-const PUBLISHED_UP_TO_DAY = 10;
+const PUBLISHED_UP_TO_DAY = 15;
 
 
 
 // Completa o ajusta los nombres exactos de tus archivos dentro de ./static/uploads/
 
-const STATIC_DAYS_1_TO_10 = {
+const STATIC_DAYS_1_TO_15 = {
 
 1: {
   titulo: "El inicio de un mes especial",
@@ -172,6 +172,41 @@ const STATIC_DAYS_1_TO_10 = {
   carta: "Aunque te lo preguntes poco qué hay acerca de mi situación, la verdad no es un tema por el cual juzgar, depende más de ti y yo busco tu bienestar. Sin manchar más de lo que son estas cartas para ti, si me gustaría avisarte que talvez en estos días me encuentre descansando de lo que significó este año para mi o talvez me encuentre haciendo otras cosas como ayudar trabajando o viendo que puedo seguir haciendo más para crecer en mi carrera, la cosa es que a pesar de lo que pueda hacer no me voy a olvidar de siempre preguntarte por ti, estando siempre accesible a lo que puedas necesitar o al apoyo que puedas querer en todo momento, las razones? no hay una en específico, solamente me gusta ser así contigo independientemente de cómo tomes eso. Espero de verdad te encuentres bien.",
   imagen: "./static/uploads/dia_10_a0f6d8722e2ca13e433591c68bc5401f.jpg",
   audio: "./static/uploads/dia_10_20261207_014309.m4a"
+},
+  
+11: {
+  titulo: "Pequeñas cosas provocan mucho",
+  carta: "Este título para este día puede talvez ser curioso en cuanto su significado. Muchas veces pensamos, sobre todo si se trata de una sociedad de idiosincrasia materialista o muy exagerada, que para generar emociones muy fuertes y muy intensas hace falta hacer cosas exageradamente notorias y la verdad es que, si bien hay personas que creen así no es necesariamente verdad, hay pequeñas cosas, sencillas a primera vista que para una persona importan mucho, no se trata de qué tiene que ser ese detalle o cosa, si es caro o barato, si es muy complejo o simple. Lo que importa es lo que conlleva, no es lo mismo dar un iPhone que buscar un collar una prenda que de verdad quieres, y viceversa, no es lo mismo conformarte con algo simple, rápido que poder recibir algo que sabes que se siente el esfuerzo. El valor no está en el material, está en lo que significa para ti, es de tu propio juicio tenerlo así, porque, aunque no lo creas, un simple \"¿Necesitas ayuda?\" o un \"¿Cómo estuvo tu día?\" cambia bastante a una persona, y con esto aprovecho en decirte que yo confío en las capacidades que tienes tú como persona. El cambio lo puedes hacer tú y tú misma debes ser la primera persona de confiar en ti sin dudarlo. Sé que puedes hacer grandes cosas y si es que sufres nadie te va a tachar por débil, es lo más humano que podemos expresar y eso mismo nos fortalece espiritualmente, la compasión y el apoyo en los momentos más difíciles.",
+  imagen: "./static/uploads/dia_11_dia_11.jpg",
+  audio: "./static/uploads/dia_11_20261208_204235.m4a"
+},
+    
+12: {
+  titulo: "A mitad de la espera",
+  carta: "¿Es rápido como pasa el tiempo no? Aunque probablemente sean días tempranos a momento de que te escribo estas letras, puedo sentir como el pasar de los días pronto me lleve a este día de acá, no sé qué cosas habrán pasado, solo sé que cada día, cada segundo pueden ser oportunidades. Es así que te invito a talvez no dejar pasar el tiempo, claro, todo con tu ritmo y cómo te sientes más cómoda, nuestras responsabilidades más que una presión podemos verlo como un espacio donde nuestras acciones siembran el futuro que después tendremos. No en el sentido de que te diga oye tienes que hacer esto, si no, demostrarnos a nosotros mismos que tan conscientes somos para poder dirigir nuestra vida a aquellas cosas que queremos. Si en algún punto sientes que talvez no aprovechas mucho eso, no seas tan dura contigo misma, cada quien tiene su historia, sus pros y sus contras y el ritmo al que crece, para nosotros importa más lo que podemos hacer nosotros mismos que compararnos a lo que pueden hacer los demás. Siéntete orgullosa de dónde estás ahora y hasta dónde puedes llegar a crecer sí? Ese mérito y esfuerzo no te lo quita nadie y nadie más que tú puede decidir su historia.",
+  imagen: "./static/uploads/dia_12_dia_12.jpg",
+  audio: "./static/uploads/dia_12_20261208_205421.m4a"
+},  
+  
+13: {
+  titulo: "¿Qué hay de ti?",
+  carta: "Si algo que me he dado cuenta y pido perdón por esto es que no he llegado a preguntar directamente acerca de ti. En mi caso al menos, suelo escuchar muy poco este tipo de palabras. Sin embargo, siento esa intención de poder preguntártelo a ti. ¿Te has sentido bien estos días? ¿Llegaste a comer bien? Se que esto es muy anacrónico y no puedo escucharte, pero me gustaría poder hacerlo, es como comunicarnos y que en medio haya un espejo. Sin mucho drama puedo decir que, hay cosas que pueden salir bien o mal, pero lo que importa es que podamos seguir siendo nosotros mismos y no perdamos la fe. En mi tienes una persona que es capaz de poder escucharte en las noches que talvez nadie pueda o quiera, nunca olvides que eres alguien de mucho valor, nadie puede hacerte de menos y ni siquiera pisotearte, ya sea si hay días buenos o difíciles me gustaría animarte a nunca perder las esperanzas y seguir dando lo mejor de ti, sí?",
+  imagen: "./static/uploads/dia_13_4d2b882b52f25b18167aebc895ebfe53.jpg",
+  audio: "./static/uploads/dia_13_20261208_210701.m4a"
+},
+    
+14: {
+  titulo: "Tranquilidad para un domingo",
+  carta: "Sea el momento donde puedas leer esto, ya sea en los primeros momentos o en los últimos momentos de este día, me gustaría poder ayudarte a transmitir un poco de calma entre tanto caos que puedas sentir. Recuerdo lo que me comentaste acerca de estos días que te llega a impacientar y no puedas disfrutar este día como un pequeño descanso de la semana que puedas tener. Es de mi agrado poder hacerlo desde mis posibilidades si es que me lo permites, ya que, aunque no esté físicamente ahí me gustaría poder darte buenos ratos en este tipo de momentos. Creo que te lo llegue a comentar anteriores veces y es poder transmitirte lo que es la tranquilidad de una tarde muy tranquila, juntando snacks o preparando un postre y hacer muchas cosas que te gustan, escribir, leer, dibujar, mirar animes, escuchar canciones, todo con la menor interrupción posible. Se que no puede pegar mucho como antes, pero algo que no se puede negar es esa calma que te puede llegar a transmitir ciertas acciones como mirar películas del estilo de A Silent Voice o el viaje de Chihiro, conexiones profundas con canciones o liberar tus pensamientos en los dibujos que puedas hacer, sería bueno un espacio de sanación y conexión contigo misma, y me gustaría poder ayudarte a que fuera posible así.",
+  imagen: "./static/uploads/dia_14_37ced7fb95463b0c79376bd5471e6572.jpg",
+  audio: "./static/uploads/dia_14_20261208_211546.m4a"
+},
+    
+15: {
+  titulo: "Sé tu mejor versión",
+  carta: "Te saludo otra vez, Lucero. Para este día me gustaría poder animarte más a ser tu mejor versión, no como presión de que debes serlo sí o sí, si no como una invitación y un reto a demostrarte a ti misma tu mejor versión para siempre. No hay nada más reconfortante que saber que puedes estar en tu mejor versión y saber que es por tu esfuerzo. El cambio no se da de la noche a la mañana y muchas veces es el proceso de cambio lo que disfrutamos y cuando nos damos cuenta es solo es boom de todo lo que hemos ido armando y aquello que nos confirma. Dando paso a paso, ladrillo a ladrillo hasta formar un castillo, muchas veces nos desanimamos por pensar que es un camino largo, pero son esas pequeñas acciones, esas pequeñas rutinas que poco a poco las asimilamos y se acumulan que pueden ayudarnos a sentir ese proceso sin tanta presión. Hay un dicho que me gustaría recordarte, hoy puedes ser mejor que antes y mañana serás mejor que hoy (perdón si lo dije incorrectamente), siempre me tendrás como ese apoyo por si lo necesitas, nunca lo olvides.",
+  imagen: "./static/uploads/dia_15_93dd9439794b2cef22c84e7aaadbbd5d.jpg",
+  audio: "./static/uploads/dia_15_20261208_214113.m4a"
 }
 
 };
@@ -268,7 +303,7 @@ for (let day = 1; day <= TOTAL_DAYS; day++) {
 
 const key = String(day);
 
-const raw = STATIC_DAYS_1_TO_10[key] || {};
+const raw = STATIC_DAYS_1_TO_15[key] || {};
 
 const inCurrentBatch = day <= PUBLISHED_UP_TO_DAY;
 
