@@ -96,13 +96,13 @@ speech.textContent = KITTY_PHRASES[idx];
 
 
 
-const PUBLISHED_UP_TO_DAY = 15;
+const PUBLISHED_UP_TO_DAY = 20;
 
 
 
 // Completa o ajusta los nombres exactos de tus archivos dentro de ./static/uploads/
 
-const STATIC_DAYS_1_TO_15 = {
+const STATIC_DAYS_1_TO_20 = {
 
 1: {
   titulo: "El inicio de un mes especial",
@@ -207,6 +207,41 @@ const STATIC_DAYS_1_TO_15 = {
   carta: "Te saludo otra vez, Lucero. Para este día me gustaría poder animarte más a ser tu mejor versión, no como presión de que debes serlo sí o sí, si no como una invitación y un reto a demostrarte a ti misma tu mejor versión para siempre. No hay nada más reconfortante que saber que puedes estar en tu mejor versión y saber que es por tu esfuerzo. El cambio no se da de la noche a la mañana y muchas veces es el proceso de cambio lo que disfrutamos y cuando nos damos cuenta es solo es boom de todo lo que hemos ido armando y aquello que nos confirma. Dando paso a paso, ladrillo a ladrillo hasta formar un castillo, muchas veces nos desanimamos por pensar que es un camino largo, pero son esas pequeñas acciones, esas pequeñas rutinas que poco a poco las asimilamos y se acumulan que pueden ayudarnos a sentir ese proceso sin tanta presión. Hay un dicho que me gustaría recordarte, hoy puedes ser mejor que antes y mañana serás mejor que hoy (perdón si lo dije incorrectamente), siempre me tendrás como ese apoyo por si lo necesitas, nunca lo olvides.",
   imagen: "./static/uploads/dia_15_93dd9439794b2cef22c84e7aaadbbd5d.jpg",
   audio: "./static/uploads/dia_15_20261208_214113.m4a"
+},
+  
+16: {
+  titulo: "Quiérete un poco más todos los días",
+  carta: "Las letras de este día van dirigidas a sentir más cariño por tu propia parte, no en el sentido de ser egocéntrico, narcisista o extremos vistos malos en muchos casos. Me refiero a tener una autoestima más alta, sé que puede pasar seguido compararte con otras vidas de tu entorno o en redes, incluso sin querer hacerlo, ante esto puedes tener la voluntad de hacer muchas cosas a tu favor, míralo más como un progreso personal que una meta y que todos se den cuenta. El verdadero cambio solo lo ves tú y eso es lo que cuenta y pueden empezar por cosas muy simples, aprender algo sencillo en 5 minutos, leer páginas de libros, hacer ejercicio 30 minutos, tener momentos contigo misma a solas y descubrirte, preocuparte por lo que comes y por como cuidas tu cuerpo, son acciones que no solo te benefician en salud si no a tu bienestar completo y eso provoca que vayas mejorando día a día. Tú eres totalmente capaz de poder, nunca lo olvides.",
+  imagen: "./static/uploads/dia_16_1808f5e960d562fe7a855d8be63de2ba.jpg",
+  audio: "./static/uploads/dia_16_20261209_211907.m4a"
+},
+  
+17: {
+  titulo: "Un poco de nostalgia sana también alegra las noches",
+  carta: "Aclarando un poco y marcando distancia respecto a lo que es pensar en el pasado y lo que es recordar buenos momentos de nostalgia, puedes considerar a lo último como un pequeño recordatorio de cómo eran las cosas antes, ya sea recuerdos de tu niñez o de la pandemia, en lo general suelo tener pensamientos así cuando me encuentro solo y libre, recordar épocas como de Youtube 2017 o el roblox de antes de pandemia, es una nostalgia de niño que a mí me llega a reconfortar y sé que también puedes sentir algo similar, también concentrándonos en lo que alegra recordar de una forma que no olvidemos todo, más bien de poder apreciar esos recuerdos bonitos. Muchas veces podemos necesitar un motor así para seguir motivados y con una razón y fe en alto en cumplir nuestros sueños.",
+  imagen: "./static/uploads/dia_17_dia_17.png",
+  audio: "./static/uploads/dia_17_20261209_212926.m4a"
+},
+  
+18: {
+  titulo: "Aprecia bien lo que tienes mientras lo tienes",
+  carta: "Muchas veces nos recalcan eso a pesar de que lo llegamos a tomar en cuenta, la mejor forma de poder apreciar eso es desde la verdadera intención sin siquiera tener la noción de eso. Aunque si cuesta pensar que eso pasará, siempre podremos tener la oportunidad de demostrarle a nuestras personas importantes y personas que nos quieren cuánto los apreciamos si es que nosotros queremos hacerlo. El tiempo no sabemos, pero siempre podremos ser capaces de demostrarlo, también puedes considerarlo como una oportunidad para poder acercarte a familiares y amistades que siempre te han apoyado y que sientes igual estima por ellos.",
+  imagen: "./static/uploads/dia_18_6cbdcdf2cc1d8a11b9fdf6ca4e807c3d.jpg",
+  audio: "./static/uploads/dia_18_20261209_215746.m4a"
+},
+  
+19: {
+  titulo: "¿Un día simple?",
+  carta: "Independientemente de qué puedas estar pasando por estos días exactamente, recuerda que te escribo desde incluso semanas atrás así que trato de conectar contigo de algo que incluso va más allá del tiempo. Tal vez por tu cabeza haya pasado unos días ¿Qué estoy haciendo? ¿Hacia dónde voy? y es normal hacerlo la verdad, como manera de animarte yo creo y te comparto esto: a veces en los días más ordinarios suelen ocurrir cosas que cambian tu vida por completo, mientras tanto puedes vivir tu vida de la manera que te guste y te sientas más cómoda siendo tú misma. Una prueba de ello es el día en que te conocí por Roblox, no hacía nada más que probar jugar algo y estaba siendo yo mismo hasta que hablamos y estaría mintiendo si te dijera que eso no me cambió la vida, hoy en día puedes tener en claro la estima que te tengo y cómo siempre me puedo preocupar por ti.",
+  imagen: "./static/uploads/dia_19_dia_18.jpg",
+  audio: "./static/uploads/dia_19_20261209_212444.m4a"
+},
+  
+20: {
+  titulo: "El día numero 20",
+  carta: "Tal vez es un número común para ti. Quiero explicarte esta importancia y poder transmitírtela en estas letras. Este número por mi parte me ha acompañado en tantos lados, en tantas cosas y en cada etapa de mi vida y todavía no sé la razón del porqué. En cada ejercicio que resuelvo, los cálculos que hago, lo que pasó en mis relaciones sociales, fechas, o hasta en mi día a día con rutas, carteles, el dinero que tengo a diario, y más coincidencias, suele aparecer más seguido de lo que me pongo a pensar, tal vez no logre conectarte mucho con lo que quiero decir, pero tener esas coincidencias me hace sentir que mi vida tiene una identidad por sí misma, que cada cosa que hago es por razones y están destinadas a algo, es una sensación de reconfortancia y ser único que podría decir que también puedes tenerla tú. No con un número necesariamente, si no con más cosas de la vida, una canción, un juego, algo que te de identidad a ti misma y no te haga sentir perdida entre todo lo extenso que puede haber, te ayuda a saber mucho de ti misma.",
+  imagen: "./static/uploads/dia_20_dia_20.jpg",
+  audio: "./static/uploads/dia_20_20261209_233622.m4a"
 }
 
 };
@@ -303,7 +338,7 @@ for (let day = 1; day <= TOTAL_DAYS; day++) {
 
 const key = String(day);
 
-const raw = STATIC_DAYS_1_TO_15[key] || {};
+const raw = STATIC_DAYS_1_TO_20[key] || {};
 
 const inCurrentBatch = day <= PUBLISHED_UP_TO_DAY;
 
