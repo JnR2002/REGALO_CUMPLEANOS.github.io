@@ -96,13 +96,13 @@ speech.textContent = KITTY_PHRASES[idx];
 
 
 
-const PUBLISHED_UP_TO_DAY = 20;
+const PUBLISHED_UP_TO_DAY = 25;
 
 
 
 // Completa o ajusta los nombres exactos de tus archivos dentro de ./static/uploads/
 
-const STATIC_DAYS_1_TO_20 = {
+const STATIC_DAYS_1_TO_25 = {
 
 1: {
   titulo: "El inicio de un mes especial",
@@ -242,6 +242,41 @@ const STATIC_DAYS_1_TO_20 = {
   carta: "Tal vez es un número común para ti. Quiero explicarte esta importancia y poder transmitírtela en estas letras. Este número por mi parte me ha acompañado en tantos lados, en tantas cosas y en cada etapa de mi vida y todavía no sé la razón del porqué. En cada ejercicio que resuelvo, los cálculos que hago, lo que pasó en mis relaciones sociales, fechas, o hasta en mi día a día con rutas, carteles, el dinero que tengo a diario, y más coincidencias, suele aparecer más seguido de lo que me pongo a pensar, tal vez no logre conectarte mucho con lo que quiero decir, pero tener esas coincidencias me hace sentir que mi vida tiene una identidad por sí misma, que cada cosa que hago es por razones y están destinadas a algo, es una sensación de reconfortancia y ser único que podría decir que también puedes tenerla tú. No con un número necesariamente, si no con más cosas de la vida, una canción, un juego, algo que te de identidad a ti misma y no te haga sentir perdida entre todo lo extenso que puede haber, te ayuda a saber mucho de ti misma.",
   imagen: "./static/uploads/dia_20_dia_20.jpg",
   audio: "./static/uploads/dia_20_20261209_233622.m4a"
+},
+
+21: {
+  titulo: "A tan pocos días",
+  carta: "Es increíble pensar como avanza el tiempo, incluso datando el día en que te escribo esta carta puedo sentir como avanza rápido. Es probable que a este punto hayas pasado por muchas cosas en este mes que te den una idea de cómo te pudo haber ido esta vez en este mes, incluso si lo consideras una mala racha eso no tiene derecho a quitarte la oportunidad de cerrar el año de buena manera, siempre valorando lo que tienes ahora y apuntando siempre a ser mejor que ayer. Con este discurso no busco ser genérico en decir que a pesar de todo lo malo que pueda pasar siempre habrá algo bueno por mínimo que sea, busco conectar contigo e intentar comprenderte, la vida muchas veces no es de color rosa y eso lo entendimos bien este año. Aún con todo eso encima sin importar lo golpeados o dolidos que estemos, te invito a intentarlo una vez más, siempre tomándote un tiempo para ti en seguir teniendo esas energías para buscar mejorar, ya que uno solo mejora si es que toma acciones desde su propia voluntad.",
+  imagen: "./static/uploads/dia_21_dia_21.jpg",
+  audio: "./static/uploads/dia_21_20261216_012728.m4a"
+},
+
+22: {
+  titulo: "¿Qué piensas acerca de estas letras?",
+  carta: "El propósito de escribirte esto, con este título en singular es a manera de retroalimentación y juicio crítico sobre cómo voy dirigiendo esto o si es que estas disfrutándolo o si no te conecta tanto. Me alegraría y me esfuerzo por el hecho de que, si pueda ser de tu agrado, ya que, si bien esto lo hice desde cero y trato de hacerlo todo lo más manual posible, quiero que tenga un significado real para ti, toda imagen, todo audio lo pienso y lo hago en específico, aunque haya veces que algunos días no concuerden tanto en carta, texto u audio, todo está hecho con un propósito o una razón de antemano, eso es lo que creo especial, porque son cosas que te dije que podría hacer y también cosas que tú me cuentas y me gusta poder recordártelo de una forma que a ti te haga sentir cómoda. Al momento de escribir las cartas siempre trato de hacerlas de modo que me guste y disfrute y no me fuerce a hacerlas, por el caso contrario te pido disculpas y más que eso lo tomaré en cuenta en mente fría para poder hacerlo mejor una próxima vez si me lo permites, el objetivo no es hacerme sentir bien por algo que te estoy dando sin algo a cambio, el objetivo es que te guste a ti, a fin de cuentas, lo hice con el mero propósito de buscar acompañarte y conectar contigo mediante este detalle.",
+  imagen: "./static/uploads/dia_22_dia_22.jpg",
+  audio: "./static/uploads/dia_22_20261215_122051.m4a"
+},
+  
+23: {
+  titulo: "¿Cosas sin sentido?",
+  carta: "Si bien todos los días pueden tratar de algo que te acompañen durante el día no necesariamente deben centrarse en una sola cosa específica o hablar estrictamente de algo. Por ejemplo, siempre me acuerdo de cada que pueda y me acuerde decirte que cuides mucho tu bienestar, lo que engloba tu salud mental, física, emocional y más, aunque me digas que estás bien y que lo puedes tomar en cuenta. Sé cómo podemos ser, esa es la razón por la cual te lo repito. Y no lo hago como para molestarte o sin sentirlo de verdad, cuando te digo en serio que tu bienestar es importante es porque en serio lo es, tanto en tu cuerpo comiendo bien o lo que requieres durante el día y a tus horas, además de beber agua o un refresco que te ayude a hidratarte incluso si son solo sorbos, hasta incluso pasar a tu bienestar mental y psíquico, haciendo actividades que te ayuden a no solo distraerte, sino a aclarar tu panorama y poder hacer mejor las cosas y cuidar bien tus ciclos de sueños para que no te afecte en ambos sentidos, puedes recibir ayuda de seres a quienes les importas si es que lo quieres así y te puedo asegurar también que podrás contar mi apoyo si lo decides así, más que preocuparme demás, se trata de que puedas quererte más a ti misma y cuides un mejor futuro para ti también, eres alguien muy valiosa y tú misma debes saberlo mejor que nadie.",
+  imagen: "./static/uploads/dia_23_dia_23.jpg",
+  audio: "./static/uploads/dia_23_20261215_121235.m4a"
+},
+  
+24: {
+  titulo: "Unas felices nochebuenas",
+  carta: "Supongo que sabes el porqué de esta carta. Y es que es la antesala a lo que son las fiestas de Navidad. Es algo la verdad, conmovedor, cómo hay ciertas tradiciones que independientemente de lo que signifique para unos y para otros se pueda mantener tanto tiempo incluso perdurar a varias generaciones como la nuestra. Estas fiestas nos recuerdan lo que es la unión con los seres que queremos y de cómo podemos estar agradecidos de poder haber pasado por todo un camino para llegar a un momento de paz como este. Capaz la preparación para este día pueda ser un poco más tortuoso pero el esfuerzo valdrá la pena si es que puedes ver a personas que más quieres también poder disfrutar una noche así y mientras más sean mejor. Lucero, yo de verdad deseo que puedas pasar muy bien este 24 y 25 de diciembre, este detalle trata de englobarlo todo y también ambientarlo a lo que son estas fechas, espero de verdad puedas estar disfrutando de esto o al menos tener una buena sensación de lo que va a ser estas fiestas en este justo instante cuando lo leas, probablemente yo también esté con un entusiasmo o con expectativas a lo que pueda ser este día si es que contamos la madrugada del 24, de todas formas, en lo que pase del día siempre te lo podré avisar y de todo corazón si te deseo muy buena suerte para estos días la verdad.",
+  imagen: "./static/uploads/dia_24_dia_24.jpg",
+  audio: "./static/uploads/dia_24_20261216_013600.m4a"
+},
+  
+25: {
+  titulo: "Navidad, una noche especial",
+  carta: "FELIZ FELIZ MUY NAVIDADDD, quiero enfatizarte lo que puede sentirse justo en ese momento de la madrugada del 25, talvez varios fuegos artificiales y el cielo lleno de colores y estallidos, que, si bien son ruidosos, ponerse a mirar lo que forma ese paisaje alrededor de ti puede darte una sensación de reflexión para ti misma, talvez estés con familiares disfrutando de la escena o lo hayas pasado así, yo talvez también estaré así y te lo contaré. Sea cual sea la hora a la que puedas leer esto quiero que sepas que si bien es cierto la emoción es de las primeras horas del 25, esa sensación y ese recuerdo no te lo pude borrar nadie y eso es incomparable, y talvez pueda reconfortarte en lo que va del día, aunque no te miento al decir que, si me gustaría poder acompañarte en físico esa noche, estaré desde aquí, desde mi casa animándote y apoyándote siempre que lo necesites sin pedir a cambio. De todo corazón espero que puedas pasar unas dulces fiestas este año y que estos días para ti puedan significar unión y mucha paz, te lo mereces de verdad.",
+  imagen: "./static/uploads/dia_25_dia_25.jpg",
+  audio: "./static/uploads/dia_25_20261216_015145.m4a"
 }
 
 };
@@ -338,7 +373,7 @@ for (let day = 1; day <= TOTAL_DAYS; day++) {
 
 const key = String(day);
 
-const raw = STATIC_DAYS_1_TO_20[key] || {};
+const raw = STATIC_DAYS_1_TO_25[key] || {};
 
 const inCurrentBatch = day <= PUBLISHED_UP_TO_DAY;
 
