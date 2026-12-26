@@ -96,13 +96,13 @@ speech.textContent = KITTY_PHRASES[idx];
 
 
 
-const PUBLISHED_UP_TO_DAY = 25;
+const PUBLISHED_UP_TO_DAY = 29;
 
 
 
 // Completa o ajusta los nombres exactos de tus archivos dentro de ./static/uploads/
 
-const STATIC_DAYS_1_TO_25 = {
+const STATIC_DAYS_1_TO_29 = {
 
 1: {
   titulo: "El inicio de un mes especial",
@@ -277,7 +277,32 @@ const STATIC_DAYS_1_TO_25 = {
   carta: "FELIZ FELIZ MUY NAVIDADDD, quiero enfatizarte lo que puede sentirse justo en ese momento de la madrugada del 25, talvez varios fuegos artificiales y el cielo lleno de colores y estallidos, que, si bien son ruidosos, ponerse a mirar lo que forma ese paisaje alrededor de ti puede darte una sensación de reflexión para ti misma, talvez estés con familiares disfrutando de la escena o lo hayas pasado así, yo talvez también estaré así y te lo contaré. Sea cual sea la hora a la que puedas leer esto quiero que sepas que si bien es cierto la emoción es de las primeras horas del 25, esa sensación y ese recuerdo no te lo pude borrar nadie y eso es incomparable, y talvez pueda reconfortarte en lo que va del día, aunque no te miento al decir que, si me gustaría poder acompañarte en físico esa noche, estaré desde aquí, desde mi casa animándote y apoyándote siempre que lo necesites sin pedir a cambio. De todo corazón espero que puedas pasar unas dulces fiestas este año y que estos días para ti puedan significar unión y mucha paz, te lo mereces de verdad.",
   imagen: "./static/uploads/dia_25_dia_25.jpg",
   audio: "./static/uploads/dia_25_20261216_015145.m4a"
+},
+26: {
+  titulo: "Un día para poder ordenar y limpiar",
+  carta: "¿Un día después de navidad verdad? Se siente raro y un poco desordenado si es que hubo fiesta antes, en ese sentido podemos sentirnos más perdidos o \"aturdidos\" de retomar nuestras metas y nuestras responsabilidades. Probablemente este día esté descansando también o buscando algo que hacer, lo que sí sé es que podrás contar siempre con mi apoyo en lo necesario y siempre cuando tú quieras, incluso a estas alturas del año, quiero mandarte un abrazo muy fuerte para este día y unos buenos días, buenas tardes, buenas noches y buenas madrugadas para cada momento, y que sea cual sea la situación tanto para mí como para ti, sepas que nunca estarás sola y siempre podrás tener un momento para hablar y compartir tiempo si lo deseas así.",
+  imagen: "./static/uploads/dia_26_dia_26.jpg",
+  audio: "./static/uploads/dia_26_20261225_205126.m4a"
+},
+27: {
+  titulo: "Algo por hacer",
+  carta: "Es algo que creo que creo que si dije antes, pero mientras estemos vivos y podamos siempre habrá tiempo para buscar ser mejores, siempre habrá el momento para intentarlo, lo peor que puede hacerse es pensarlo y pensarlo hasta que ese tiempo no se va y poder desaprovechar una situación. No te desanimes si es que ya es casi fin de año y sientes que no pudiste avanzar mucho y que el año acabe te da una sensación mayor sobre eso. Recuerda que cada quien puede avanzar a su propio ritmo y autocriticarse si está yendo de la mejor manera o si lo está haciendo bien, habrán días de todo tipo o incluso habrá momentos en los que te cuestiones el tener que seguir con tus metas de vida y del cómo estás avanzando, no es algo que podamos controlar o prevenir que no suceda pero aquello que si podemos controlar es nuestra reacción y quiero que sepas que yo creo y confío en ti en que lo puedes hacer bien, nunca dudes de ti misma, sí?",
+  imagen: "./static/uploads/dia_27_68aa85abe19c4085a3c27f439e25dabd.jpg",
+  audio: "./static/uploads/dia_27_20261225_211211.m4a"
+},
+28: {
+  titulo: "¿Cómo te sientes?",
+  carta: "¿Llegaron a ser buenos días para ti? ¿Días corrientes, difíciles o aburridos? El ánimo y las ganas pueden subir o bajar, te puedes sentir bien o mal, sea cual sea el estado en el que te puedas encontrar y obviamente sin menospreciar, quisiera dedicar esta carta para ti, como un espacio para poder sentirte \"escuchada\" dentro lo posible. Se que no todo el tiempo te lo pregunto, pero siempre intentaré saber cómo te encuentras, te sientes capaz de poder manejarte bien estos días? Has sobre pensado estas noches? Sientes tranquilidad en lo profundo cuando llevas tu día como siempre lo haces? No es tanto de ser metiche, si no de poder expresarte ese interés de saber de ti, y a su misma vez cuando hables, también puedas saber más de ti misma para poder autoevaluarte. Cuídate mucho, si? Si sientes alguna incomodidad o algo que se come tu mente y tu paz puedes siempre escribirme por si necesitas alguien que te quiera escuchar, cuida tu alimentación y tus horarios de sueño, lo que más importa no es lo que puedas hacer, es tu propio ser, importas mucho y debes saberlo mejor que nadie. Nunca lo olvides porfavor.",
+  imagen: "/static/uploads/dia_28_dia_28.jpg",
+  audio: "/static/uploads/dia_28_20261225_210002.m4a"
+},
+29: {
+  titulo: "Nuevas cosas y metas por hacer",
+  carta: "Muchas veces está ese dicho, \"año nuevo, vida nueva\", pero muchas veces no pensamos de verdad en lo que implica ese significado y la voluntad que necesitamos para poder cumplir con esa palabra. La verdad es que puede decir muchas cosas distintas entre sí, puede significar dejar unas cosas, recibir otras cosas, reordenar algunas cosas más o incluso rehacer la manera en la que vives, pero quien decide eso y ve de qué forma se debe hacer ese dicho eres tú misma ya que situaciones puede haber muchas y cada una necesita cosas diferentes para poder afrontarse pero quien las enfrenta y decide dar cara y crecer a pesar de esas situaciones es solo una persona y en este caso eres tú. Yo sé que eres capaz de todo, eres fuerte, eres disciplinada, eres responsable y tratas siempre de poder estar bien, incluso a pesar de los defectos, tener más o menos no va a cambiar tu valor porque tú misma como persona, como alguien humano y que siente y tiene emociones ya vales mucho y eso nada ni nadie lo va a cambiar. El camino de la vida suele tener muchos baches y ser muy errado bastantes veces, no va a ser fácil lo sé, pero por algo somos humanos, por algo nos comunicamos con los demás, siempre es bueno ese apoyo incondicional y compañía de seres cercanos, incluso cuando no queramos nos puede ayudar mucho, independientemente de qué pase o si algo pasó antes. Te invito a poder hacer ese cambio para tu vida y de buena manera, al inicio puede ser difícil o que no hay un rumbo exacto, incluso así con perseverancia podrás ver las cosechas de lo que sembraste, podrás disfrutar de una vida en base al esfuerzo que diste, todo aquello que sembramos lo cosechamos más adelante, suena amenazante y hasta repetitivo y varias veces lo notamos como algo que no nos importe en el momento que nos dicen, pero llega a ser cierto así no queramos y hasta muchas veces es lo que determina que tan bien nos sentimos o nos va a lo largo de nuestras vidas, con todo corazón quiero que siempre en tu vida puedas cosechar buenas cosas para ti, se que lo harás.",
+  imagen: "./static/uploads/dia_29_dia_29.jpg",
+  audio: "./static/uploads/dia_29_20261225_212403.m4a"
 }
+
 
 };
 
@@ -373,7 +398,7 @@ for (let day = 1; day <= TOTAL_DAYS; day++) {
 
 const key = String(day);
 
-const raw = STATIC_DAYS_1_TO_25[key] || {};
+const raw = STATIC_DAYS_1_TO_29[key] || {};
 
 const inCurrentBatch = day <= PUBLISHED_UP_TO_DAY;
 
