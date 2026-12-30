@@ -96,13 +96,13 @@ speech.textContent = KITTY_PHRASES[idx];
 
 
 
-const PUBLISHED_UP_TO_DAY = 30;
+const PUBLISHED_UP_TO_DAY = 31;
 
 
 
 // Completa o ajusta los nombres exactos de tus archivos dentro de ./static/uploads/
 
-const STATIC_DAYS_1_TO_30 = {
+const STATIC_DAYS_1_TO_31 = {
 
 1: {
   titulo: "El inicio de un mes especial",
@@ -307,8 +307,13 @@ const STATIC_DAYS_1_TO_30 = {
   carta: "¿Es increíble no? El tiempo la verdad pasa muy rápido y por más que pasen cosas, estemos estresados, felices, tristes, enojados o tranquilos estemos el tiempo y el mundo seguirá avanzando y muy a pesar de sonar triste, podría animarnos a no solo seguirle el ritmo al mundo y al tiempo, si no superarlos. Puedes ser tu mejor versión cada día, cada segundo que pasa, nadie más quien tú sabe lo capaz que eres y que puedes lograr todo lo que te puedes proponer, aún con baches, aún con traspiés, admiro como lo demuestras a la vida que sigues adelante y sigues esforzándote, no solo a la vida y a los demás, si no que en especial a ti, te demuestras cada día lo capaz que eres, lo reconozco y lo valoro mucho, estoy orgulloso de ti y deberías estarlo también de ti, por lo que avanzaste por cómo lo avanzaste y por el ritmo al que estás yendo siendo tú misma. Estos dos últimos días, te había avisado previamente que haría un detalle para ti, en especial estos días para que puedas empezar el año que viene de la mejor forma, este año me contaste lo que te apasiona la naturaleza en específico la paz y tranquilidad que te da las olas del mar y divertirte en la playa, es una experiencia que puedo decir que sí te puedo compartir ya que también estuve ahí, incluso siéndote sincero me gustaría el hecho de que estés ahí también y podamos compartir un rato totalmente en paz.",
   imagen: "./static/uploads/dia_30_1000149841.jpg",
   audio: "./static/uploads/dia_30_20261225_212949.m4a"
+},
+31: {
+  titulo: "Un final con broche de oro",
+  carta: "Buenas noches, buenos días, buenas tardes, buenas madrugadas, no importa qué hora puedas leer esto. Primero que todo después del saludo te doy mil gracias y te las seguiré dando por leer esto, tomarte tu tiempo y recibirlo de buena manera, este detalle que te hice para ti fue hecho con esmero, con mis técnicas que aprendí y con cariño y estima que te tengo, te agradezco también por cada momento de este año, por cada día, tarde y noche que nos acompañamos jugando y compartiendo tiempo, por cada risa y por cada lección y por cada momento cercano que pudimos tener ya sea yo contándote mis cosas de mi día a día o que nos escuchemos cada vez que había un problema. Este año la verdad hubo de todo, sorpresas, tragedias, días buenos, días malos, alegrías, tristezas, risas, llantos, diversión, discusiones, días emocionantes o días donde uno de los dos nos sentíamos en el fondo, días aburridos y días muy ocupados, y es que algo es cierto, con cada año que pasa crecemos más queramos o no, y experimentamos más lo que es la vida real, no sé qué vaya a pasar el otro año, no sé cómo avanzarán nuestros estudios y metas el año que viene, lo que sí sé es que sea la situación que pasemos, pondrás contar conmigo para poder crecer aún más y perseguir tus sueños, que quiero acompañarte en cada logro celebrándotelo, ayudarte a levantar en cada caída y animándote cada que sientas que no puedes dar más, porque sé lo perfectamente que eres capaz. Así que, Lucero, este año nuevo para ti, te deseo, aires renovados, metas cumplidas, sueños cada vez más cerca, una mejor estabilidad en todo, que lo que te hacía mal el año pasado (2026), este año (2027) puedas superarlo y sobre todo superarte a ti misma y demostrarte a ti una versión que soñabas pero que nunca imaginarías que si pudiste llegar a ser, mi afán y mis objetivos contigo es que siempre puedas progresar, nunca lo olvides si? estaré siempre aquí.\r\nComo detalle extra te dejé esta foto de un detalle que te hice en la playa ese día, perdón si es que no se nota mucho, pero lo hice con la intención de que te pueda gustar, si quieres apreciarlo mejor puedes darle clic derecho a la imagen y según tu navegador ya sea Chrome o Edge u otro más le des a una opción que diga \"Abrir imagen en una nueva pestaña\" o similar para que ahí puedas dar zoom y mirar mejor. Es un apodo que te llegué a dar en su momento y tiene que ver con tus dos nombres BALU, la verdad llegué a dejarlo ahí en la playa, no sé si alguien más lo haya movido después o si pasó algo más, pero en pos de que no se notaba mucho decidí trazar mi intención para que puedas visualizarlo mejor, el significado que le di a esto es mucho e incluso le llegue a poner canciones de melanie martinez unos minutos para que pueda tener tu esencia, para que de alguna forma también puedas disfrutar de la emoción y la tranquilidad que estaba dando el mar en ese instante en el que estaba ahí, gracias por leer hasta el final, te deseo un feliz cierre de año y próspero año nuevo!",
+  imagen: "/static/uploads/dia_31_dia_31_final.png",
+  audio: "/static/uploads/dia_31_20261225_213713.m4a"
 }
-
 
 };
 
@@ -404,7 +409,7 @@ for (let day = 1; day <= TOTAL_DAYS; day++) {
 
 const key = String(day);
 
-const raw = STATIC_DAYS_1_TO_30[key] || {};
+const raw = STATIC_DAYS_1_TO_31[key] || {};
 
 const inCurrentBatch = day <= PUBLISHED_UP_TO_DAY;
 
