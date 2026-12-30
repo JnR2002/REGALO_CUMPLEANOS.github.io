@@ -96,13 +96,13 @@ speech.textContent = KITTY_PHRASES[idx];
 
 
 
-const PUBLISHED_UP_TO_DAY = 29;
+const PUBLISHED_UP_TO_DAY = 30;
 
 
 
 // Completa o ajusta los nombres exactos de tus archivos dentro de ./static/uploads/
 
-const STATIC_DAYS_1_TO_29 = {
+const STATIC_DAYS_1_TO_30 = {
 
 1: {
   titulo: "El inicio de un mes especial",
@@ -301,6 +301,12 @@ const STATIC_DAYS_1_TO_29 = {
   carta: "Muchas veces está ese dicho, \"año nuevo, vida nueva\", pero muchas veces no pensamos de verdad en lo que implica ese significado y la voluntad que necesitamos para poder cumplir con esa palabra. La verdad es que puede decir muchas cosas distintas entre sí, puede significar dejar unas cosas, recibir otras cosas, reordenar algunas cosas más o incluso rehacer la manera en la que vives, pero quien decide eso y ve de qué forma se debe hacer ese dicho eres tú misma ya que situaciones puede haber muchas y cada una necesita cosas diferentes para poder afrontarse pero quien las enfrenta y decide dar cara y crecer a pesar de esas situaciones es solo una persona y en este caso eres tú. Yo sé que eres capaz de todo, eres fuerte, eres disciplinada, eres responsable y tratas siempre de poder estar bien, incluso a pesar de los defectos, tener más o menos no va a cambiar tu valor porque tú misma como persona, como alguien humano y que siente y tiene emociones ya vales mucho y eso nada ni nadie lo va a cambiar. El camino de la vida suele tener muchos baches y ser muy errado bastantes veces, no va a ser fácil lo sé, pero por algo somos humanos, por algo nos comunicamos con los demás, siempre es bueno ese apoyo incondicional y compañía de seres cercanos, incluso cuando no queramos nos puede ayudar mucho, independientemente de qué pase o si algo pasó antes. Te invito a poder hacer ese cambio para tu vida y de buena manera, al inicio puede ser difícil o que no hay un rumbo exacto, incluso así con perseverancia podrás ver las cosechas de lo que sembraste, podrás disfrutar de una vida en base al esfuerzo que diste, todo aquello que sembramos lo cosechamos más adelante, suena amenazante y hasta repetitivo y varias veces lo notamos como algo que no nos importe en el momento que nos dicen, pero llega a ser cierto así no queramos y hasta muchas veces es lo que determina que tan bien nos sentimos o nos va a lo largo de nuestras vidas, con todo corazón quiero que siempre en tu vida puedas cosechar buenas cosas para ti, se que lo harás.",
   imagen: "./static/uploads/dia_29_dia_29.jpg",
   audio: "./static/uploads/dia_29_20261225_212403.m4a"
+},
+30: {
+  titulo: "Penúltimo día del año",
+  carta: "¿Es increíble no? El tiempo la verdad pasa muy rápido y por más que pasen cosas, estemos estresados, felices, tristes, enojados o tranquilos estemos el tiempo y el mundo seguirá avanzando y muy a pesar de sonar triste, podría animarnos a no solo seguirle el ritmo al mundo y al tiempo, si no superarlos. Puedes ser tu mejor versión cada día, cada segundo que pasa, nadie más quien tú sabe lo capaz que eres y que puedes lograr todo lo que te puedes proponer, aún con baches, aún con traspiés, admiro como lo demuestras a la vida que sigues adelante y sigues esforzándote, no solo a la vida y a los demás, si no que en especial a ti, te demuestras cada día lo capaz que eres, lo reconozco y lo valoro mucho, estoy orgulloso de ti y deberías estarlo también de ti, por lo que avanzaste por cómo lo avanzaste y por el ritmo al que estás yendo siendo tú misma. Estos dos últimos días, te había avisado previamente que haría un detalle para ti, en especial estos días para que puedas empezar el año que viene de la mejor forma, este año me contaste lo que te apasiona la naturaleza en específico la paz y tranquilidad que te da las olas del mar y divertirte en la playa, es una experiencia que puedo decir que sí te puedo compartir ya que también estuve ahí, incluso siéndote sincero me gustaría el hecho de que estés ahí también y podamos compartir un rato totalmente en paz.",
+  imagen: "./static/uploads/dia_30_1000149841.jpg",
+  audio: "./static/uploads/dia_30_20261225_212949.m4a"
 }
 
 
@@ -398,7 +404,7 @@ for (let day = 1; day <= TOTAL_DAYS; day++) {
 
 const key = String(day);
 
-const raw = STATIC_DAYS_1_TO_29[key] || {};
+const raw = STATIC_DAYS_1_TO_30[key] || {};
 
 const inCurrentBatch = day <= PUBLISHED_UP_TO_DAY;
 
